@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Admin — GPdI Impact</title>
+  <meta name="description" content="Portal Administrasi dan Sistem Verifikasi Kehadiran Jemaat Perayaan Natal 2026 GPdI Impact Jatinangor.">
+
+  <!-- 1. Preconnect & Non-Blocking Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  </noscript>
+
+  <!-- 2. Preload Gambar LCP Terkompresi Otomatis via Vercel Image Optimization -->
+  <link rel="preload" as="image" href="/_next/image?url=%2Fimages%2FSAK01542.jpg&w=640&q=70" imagesrcset="/_next/image?url=%2Fimages%2FSAK01542.jpg&w=640&q=70 640w, /_next/image?url=%2Fimages%2FSAK01542.jpg&w=1080&q=75 1080w" imagesizes="100vw" fetchpriority="high">
+
+  <!-- 3. Critical CSS Inline + Print Ticket Styling -->
+  <style>
+    body {
+      background-color: #04070d;
+      background-image: radial-gradient(circle at 50% 0%, rgba(217, 119, 6, 0.12) 0%, transparent 60%);
+      background-attachment: fixed;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+    }
+    .hidden { display: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #04070d; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D97706; }
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake { animation: shakeError 0.3s ease-in-out; }
+    .row-interactive {
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .row-interactive:active {
+      background-color: rgba(245, 158, 11, 0.14) !important;
+    }
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #FBBF24 0%, #D97706 55%, #B45309 100%);
+      color: #09090b;
+    }
+    .gold-gradient-btn:hover {
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%);
+    }
+    .panitia-slide {
+      will-change: opacity, transform;
+      transition: opacity 1.2s ease-in-out, transform 6s ease-out;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #areaPrintTiket, #areaPrintTiket * {
+        visibility: visible !important;
+      }
+      #areaPrintTiket {
+        position: fixed !important;
+        top: 12px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 360px !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+
+  <!-- 4. Tailwind Config & CDN -->
+  <script>
+    tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                950: '#04070d',
+                900: '#0a101d',
+                800: '#111a2e',
+                700: '#1e293b'
+              },
+              gold: {
+                300: '#FDE68A',
+                400: '#FBBF24',
+                500: '#D97706',
+                600: '#B45309',
+                700: '#92400E'
+              }
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- ========================================================= -->
+  <!-- 1. MOBILE-FIRST GOLD GRADIENT & PANITIA LOGIN SCREEN      -->
+  <!-- ========================================================= -->
+  <section id="admin-login-screen" class="fixed inset-0 z-[2000] flex flex-col justify-end sm:justify-center items-center sm:p-4 bg-navy-950 overflow-hidden">
+
+    <div class="absolute inset-0 z-0 overflow-hidden bg-gradient-to-br from-amber-700 via-yellow-600 to-navy-950">
+      <img id="bgPanitia1"
+        src="/_next/image?url=%2Fimages%2FSAK01542.jpg&w=828&q=75"
+        srcset="/_next/image?url=%2Fimages%2FSAK01542.jpg&w=640&q=70 640w, /_next/image?url=%2Fimages%2FSAK01542.jpg&w=1080&q=75 1080w"
+        sizes="100vw"
+        width="828" height="960"
+        fetchpriority="high" decoding="sync"
+        alt="Panitia Natal GPdI Impact"
+        class="panitia-slide absolute inset-0 w-full h-[58%] sm:h-full object-cover object-center opacity-75 scale-105"
+        onerror="if(this.src.includes('_next')){this.removeAttribute('srcset');this.src='images/SAK01542.jpg';}else{this.style.display='none';}">
+
+      <img id="bgPanitia2"
+        data-vercel-src="/_next/image?url=%2Fimages%2Fteracot.jpg&w=828&q=75"
+        data-raw-src="images/teracot.jpg"
+        width="828" height="960"
+        loading="lazy" decoding="async"
+        alt="Panitia GPdI Impact"
+        class="panitia-slide absolute inset-0 w-full h-[58%] sm:h-full object-cover object-center opacity-0 scale-100">
+
+      <div class="absolute inset-0 bg-gradient-to-b from-amber-600/55 via-amber-900/70 to-navy-950 sm:via-navy-950/85 sm:to-navy-950"></div>
+    </div>
+
+    <div id="loginCard" class="relative z-10 w-full max-w-md sm:rounded-[2.25rem] overflow-hidden sm:border sm:border-amber-500/25 sm:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)] flex flex-col justify-between min-h-screen sm:min-h-0">
+
+      <div class="relative pt-10 pb-8 px-7 sm:pt-9 sm:pb-7 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-8">
+          <a href="/index.html" class="inline-flex items-center gap-1.5 text-white/90 hover:text-white text-xs font-semibold bg-black/25 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Beranda</span>
+          </a>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-200 bg-black/30 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-300/25">
+            Natal 2026
+          </span>
+        </div>
+
+        <div class="text-center my-2">
+          <p class="text-[11px] leading-4 font-bold uppercase tracking-[0.25em] text-amber-200/90 drop-shadow">Portal Panitia & Usher</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight drop-shadow-md mt-1">GPdI Impact</h1>
+          <div class="flex items-center justify-center gap-1.5 mt-4">
+            <span id="dotSlide1" class="w-5 h-1.5 rounded-full bg-amber-300"></span>
+            <span id="dotSlide2" class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-navy-900/95 backdrop-blur-2xl rounded-t-[2.25rem] px-7 pt-8 pb-10 sm:pb-8 border-t border-amber-500/20 shadow-[0_-15px_40px_rgba(0,0,0,0.5)]">
+        <div class="mb-6">
+          <h2 class="text-2xl font-extrabold text-white tracking-tight">Welcome Back</h2>
+          <p class="text-slate-400 text-xs mt-1">Masukkan kata sandi otorisasi untuk membuka absensi jemaat.</p>
+        </div>
+
+        <form onsubmit="submitLoginAdmin(event)" class="space-y-5">
+          <div class="bg-navy-950/90 border border-slate-800 focus-within:border-amber-500 rounded-2xl px-4 py-3">
+            <label for="inputPassAdmin" class="block text-[10px] font-bold uppercase tracking-wider text-amber-400/90 mb-1">
+              Password Akses Admin
+            </label>
+            <div class="relative flex items-center">
+              <input type="password" id="inputPassAdmin" required
+                class="w-full bg-transparent pr-10 py-1 text-sm text-white placeholder-slate-600 focus:outline-none"
+                placeholder="••••••••••••">
+              <button type="button" onclick="toggleLihatPass()" id="btnTogglePass" aria-label="Tampilkan atau Sembunyikan Password"
+                class="absolute right-0 p-1.5 text-slate-400 hover:text-amber-400 focus:outline-none">
+                <svg id="eyeIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <svg id="eyeIconClosed" class="w-5 h-5 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p id="loginErrorMsg" class="hidden text-red-400 text-xs font-medium text-center">
+            Password yang dimasukkan tidak sesuai, silakan tanya Ka Yos.
+          </p>
+
+          <button type="submit" id="btnSubmitLogin"
+            class="gold-gradient-btn w-full font-extrabold py-4 rounded-2xl text-xs uppercase tracking-widest shadow-lg shadow-amber-500/25 active:scale-[0.99]">
+            Masuk ke Dashboard
+          </button>
+
+          <div class="pt-3 border-t border-slate-800/80 text-center">
+            <p class="text-[11px] text-slate-400 font-medium">
+              Sistem Verifikasi Kehadiran Jemaat • GPdI Impact
+            </p>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. MAIN ADMIN DASHBOARD                                   -->
+  <!-- ========================================================= -->
+  <section id="admin-dashboard" class="hidden relative z-10 min-h-screen p-4 md:p-8 max-w-7xl mx-auto">
+    
+    <!-- HEADER DENGAN AKSEN BANNER PANITIA & EMAS -->
+    <div class="relative rounded-2xl overflow-hidden mb-8 border border-amber-500/25 bg-navy-900 shadow-xl">
+      <img id="headerBannerPanitia" data-src="images/SAK01542.jpg" alt="Header Panitia" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-20 pointer-events-none" onerror="this.style.display='none'">
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-amber-900/30 pointer-events-none"></div>
+
+      <div class="relative z-10 p-5 md:p-7 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400">Live Attendance System</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Dashboard Kehadiran</h2>
+          <p class="text-slate-300 text-xs font-medium mt-0.5">Perayaan Natal GPdI Impact 2026</p>
+        </div>
+        
+        <!-- TABS SESI, TOMBOL CEK/PRINT TIKET & LOCK -->
+        <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-between lg:justify-end">
+          <div class="flex gap-1.5 p-1 bg-navy-950/90 rounded-xl border border-slate-800">
+            <button type="button" onclick="switchAdminTab('Pagi')" id="tabAdminPagi" class="gold-gradient-btn px-4 sm:px-5 py-2.5 rounded-lg font-extrabold text-xs tracking-wide shadow">
+              Sesi I (09.30)
+            </button>
+            <button type="button" onclick="switchAdminTab('Sore')" id="tabAdminSore" class="hover:bg-slate-800/60 text-slate-400 px-4 sm:px-5 py-2.5 rounded-lg font-bold text-xs tracking-wide">
+              Sesi II (16.00)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- TOMBOL BARU: CEK & CETAK ULANG E-TIKET NATAL -->
+            <button type="button" onclick="bukaModalCariTiket()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 hover:text-amber-200 text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2 shadow">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+              </svg>
+              <span>Cek / Print Tiket</span>
+            </button>
+
+            <button type="button" onclick="keluarAdmin()" title="Kunci Kembali Portal" class="px-4 py-2.5 rounded-xl bg-navy-950/90 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-amber-400 text-xs font-bold uppercase tracking-wider">
+              Lock
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN DASHBOARD GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+      
+      <!-- LEFT COLUMN: COUNTERS -->
+      <div class="lg:col-span-3 flex flex-col gap-3.5">
+        <div class="bg-navy-900/90 border border-slate-800/90 border-l-4 border-l-amber-400 p-5 rounded-xl shadow-sm">
+          <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1.5">Total Terdaftar</p>
+          <p class="text-3xl font-extrabold text-white tracking-tight" id="adminTotalDaftar">0</p>
+        </div>
+        <div class="bg-navy-900/90 border border-slate-800/90 border-l-4 border-l-emerald-500 p-5 rounded-xl shadow-sm">
+          <p class="text-emerald-400 text-[10px] font-bold uppercase tracking-widest mb-1.5">Sudah Hadir</p>
+          <p class="text-3xl font-extrabold text-white tracking-tight" id="adminTotalHadir">0</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="bg-navy-900/90 border border-slate-800/90 border-t-2 border-t-amber-500/70 p-4 rounded-xl">
+            <p class="text-amber-400 text-[10px] font-bold uppercase tracking-wider mb-1">Belum Hadir</p>
+            <p class="text-2xl font-extrabold text-white" id="adminBelumHadir">0</p>
+          </div>
+          <div class="bg-navy-900/90 border border-slate-800/90 border-t-2 border-t-red-500/70 p-4 rounded-xl">
+            <p class="text-red-400 text-[10px] font-bold uppercase tracking-wider mb-1">Batal</p>
+            <p class="text-2xl font-extrabold text-white" id="adminTotalBatal">0</p>
+          </div>
+        </div>
+        <button type="button" onclick="loadAdminData()" id="btnRefreshAdmin" class="w-full gold-gradient-btn font-extrabold py-3.5 rounded-xl text-xs uppercase tracking-widest mt-1 shadow-lg shadow-amber-500/15">
+          Refresh Data
+        </button>
+      </div>
+
+      <!-- RIGHT COLUMN: STATS & TABLE -->
+      <div class="lg:col-span-9 flex flex-col gap-5">
+        
+        <div id="adminStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+
+        <div class="flex flex-col gap-2">
+          <div class="relative">
+            <input type="text" id="adminSearchInput" oninput="renderAdminTable()"
+              class="w-full bg-navy-900 border border-slate-800 focus:border-amber-500 rounded-xl px-4 py-3.5 text-white placeholder-slate-500 focus:outline-none text-sm shadow-inner"
+              placeholder="Ketik No Urut, Nama Jemaat, Anggota, atau ketik 'manual' / 'edit'...">
+            <button type="button" onclick="resetPencarianAdmin()" id="btnClearSearch" class="hidden absolute inset-y-0 right-0 px-4 text-xs font-bold uppercase tracking-wider text-amber-400 hover:text-white">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-navy-900/95 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse whitespace-nowrap">
+              <thead>
+                <tr class="bg-navy-950/90 text-amber-400/90 text-[10px] uppercase tracking-widest border-b border-slate-800">
+                  <th class="py-4 px-4 font-bold text-center w-20">No Urut</th>
+                  <th class="py-4 px-4 font-bold">Data Pendaftar</th>
+                  <th class="py-4 px-4 font-bold text-center">Kuota</th>
+                  <th class="py-4 px-4 font-bold">Kendaraan</th>
+                  <th class="py-4 px-4 font-bold">Nomor WA</th>
+                  <th class="py-4 px-4 font-bold text-center">Status Kehadiran</th>
+                </tr>
+              </thead>
+              <tbody id="tabelAdminBody" class="text-sm text-slate-300 divide-y divide-slate-800/70">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. MODAL KELOLA KEHADIRAN                                 -->
+  <!-- ========================================================= -->
+  <div id="modalKelola" onclick="if(event.target === this) tutupModalKelola()" class="fixed inset-0 z-[1000] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+    <div class="bg-navy-900 border border-amber-500/30 rounded-2xl shadow-2xl w-full max-w-md flex flex-col transform scale-95 transition-transform duration-200 overflow-hidden" id="boxKelola">
+      
+      <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-navy-950/50">
+        <div class="overflow-hidden pr-3">
+          <span class="text-[10px] text-amber-400 font-bold uppercase tracking-widest block">Verifikasi Kehadiran</span>
+          <h3 class="text-lg font-extrabold text-white mt-0.5 truncate" id="kelolaTitle">Tiket #000</h3>
+        </div>
+        <button type="button" onclick="tutupModalKelola()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold uppercase tracking-wider shrink-0">
+          Tutup
+        </button>
+      </div>
+
+      <!-- Tombol Pintas Set Semua Hadir & Buka E-Tiket -->
+      <div class="px-5 pt-4 pb-1 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="bukaTiketDariKelola()" class="text-[11px] font-bold uppercase tracking-wider text-amber-300 hover:text-amber-200 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 px-3 py-1.5 rounded-lg">
+          Lihat / Print E-Tiket
+        </button>
+        <button type="button" onclick="setSemuaStatusKelola('Hadir')" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 px-3 py-1.5 rounded-lg">
+          Tandai Hadir Semua
+        </button>
+      </div>
+      
+      <div class="p-5 space-y-2.5 max-h-[52vh] overflow-y-auto" id="kelolaList">
+      </div>
+      
+      <div class="p-5 border-t border-slate-800 bg-navy-950/60 flex gap-3">
+        <button type="button" onclick="tutupModalKelola()" class="w-1/3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider">
+          Batal
+        </button>
+        <button type="button" onclick="simpanKelola()" id="btnSimpanKelola" class="w-2/3 gold-gradient-btn font-extrabold py-3.5 rounded-xl text-xs uppercase tracking-widest shadow-lg shadow-amber-500/20">
+          Simpan Kehadiran
+        </button>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 4. MODAL CARI TIKET (LINTAS SESI PAGI & SORE)             -->
+  <!-- ========================================================= -->
+  <div id="modalCariTiket" onclick="if(event.target === this) tutupModalCariTiket()" class="fixed inset-0 z-[1050] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 opacity-0 transition-opacity duration-200">
+    <div class="bg-navy-900 border border-amber-500/30 rounded-2xl shadow-2xl w-full max-w-lg flex flex-col max-h-[85vh] transform scale-95 transition-transform duration-200 overflow-hidden" id="boxCariTiket">
+      
+      <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-navy-950/60 shrink-0">
+        <div>
+          <span class="text-[10px] text-amber-400 font-bold uppercase tracking-widest block">Cetak Ulang Tiket Hilang</span>
+          <h3 class="text-lg font-extrabold text-white mt-0.5">Cari Data Jemaat</h3>
+        </div>
+        <button type="button" onclick="tutupModalCariTiket()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold uppercase tracking-wider">
+          Tutup
+        </button>
+      </div>
+
+      <div class="p-4 border-b border-slate-800 bg-navy-950/30 shrink-0 space-y-3">
+        <input type="text" id="inputCariTiket" oninput="renderHasilCariTiket()"
+          class="w-full bg-navy-950 border border-slate-700 focus:border-amber-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none"
+          placeholder="Ketik Nama, No Urut (misal 059), Anggota, atau No WA...">
+        <div class="flex gap-2">
+          <button type="button" onclick="setFilterSesiTiket('Semua')" id="filterTiketSemua" class="gold-gradient-btn px-3.5 py-1.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider">Semua Sesi</button>
+          <button type="button" onclick="setFilterSesiTiket('Pagi')" id="filterTiketPagi" class="bg-navy-950 border border-slate-800 text-slate-400 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider">Sesi I (09.30)</button>
+          <button type="button" onclick="setFilterSesiTiket('Sore')" id="filterTiketSore" class="bg-navy-950 border border-slate-800 text-slate-400 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider">Sesi II (16.00)</button>
+        </div>
+      </div>
+
+      <div id="listHasilCariTiket" class="p-4 space-y-2.5 overflow-y-auto flex-1">
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 5. MODAL PREVIEW & PRINT E-TIKET (DESAIN PERSIS PUBLIK)   -->
+  <!-- ========================================================= -->
+  <div id="modalPrintTiket" onclick="if(event.target === this) tutupPreviewTiket()" class="fixed inset-0 z-[1100] bg-black/90 backdrop-blur-sm hidden flex-col items-center justify-start overflow-y-auto py-8 px-4 opacity-0 transition-opacity duration-200">
+    <div class="m-auto w-full max-w-[360px] flex flex-col items-center">
+
+      <!-- KARTU E-TIKET NATAL (MODEL & DESAIN IDENTIK DENGAN HALAMAN PUBLIK) -->
+      <div id="areaPrintTiket" class="relative overflow-hidden rounded-[20px] bg-white shadow-2xl"
+        style="width: 100%; font-family: 'Inter', sans-serif; border: 4px solid rgba(245, 158, 11, 0.22);">
+
+        <!-- Efek Cahaya Emas Halus di Sudut Kanan Atas -->
+        <div style="position: absolute; top: -45px; right: -45px; width: 165px; height: 165px; background: radial-gradient(circle, rgba(245,158,11,0.24) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; pointer-events: none; z-index: 2;"></div>
+
+        <!-- HEADER HITAM + LOGO + GARIS MERAH -->
+        <div style="background: linear-gradient(135deg, #0d0d0d, #1f1f1f); padding: 26px 20px 22px 20px; text-align: center; border-bottom: 4px solid #dc2626; position: relative; z-index: 1;">
+          <img src="images/logo_hitam.png" width="112" height="44" decoding="async"
+            style="height: 44px; width: auto; margin: 0 auto 14px auto; filter: invert(1) brightness(100); display: block; object-fit: contain;"
+            alt="Logo GPdI Impact" onerror="this.style.display='none'">
+          <h2 style="font-size: 23px; font-weight: 900; color: #ffffff; margin: 0; letter-spacing: 2.5px; line-height: 1.2;">E-TIKET NATAL</h2>
+          <p style="font-size: 11px; font-weight: 800; color: #FBBF24; margin: 8px 0 0 0; letter-spacing: 1.5px;">GPdI IMPACT 2026</p>
+        </div>
+
+        <!-- BODY PUTIH TIKET -->
+        <div style="padding: 26px 22px 24px 22px; position: relative; background-color: #ffffff;">
+          <p style="font-size: 11px; font-weight: 800; color: #9ca3af; letter-spacing: 3px; text-align: center; margin: 0 0 10px 0;">NOMOR URUT</p>
+          <p id="adminTiketNoUrut" style="font-size: 68px; font-weight: 900; color: #dc2626; text-align: center; margin: 0 0 14px 0; line-height: 1; text-shadow: 2px 2px 0px rgba(220, 38, 38, 0.1);">000</p>
+
+          <div style="text-align: center; margin-bottom: 22px;">
+            <span id="adminTiketSesi" style="background-color: #FBBF24; color: #000000; padding: 7px 22px; border-radius: 9999px; font-weight: 900; font-size: 13px; display: inline-block; line-height: 1.25; box-shadow: 0 4px 8px -1px rgba(245, 158, 11, 0.3);">SESI I (09.30)</span>
+          </div>
+
+          <!-- KOTAK DETAIL JEMAAT -->
+          <div style="background-color: #ffffff; border: 1px solid #e5e7eb; box-shadow: 0 8px 18px -4px rgba(0,0,0,0.05); padding: 18px; border-radius: 16px; text-align: left; position: relative; z-index: 10;">
+            <p style="font-size: 10px; color: #6b7280; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 4px 0;">Pendaftar Utama</p>
+            <p id="adminTiketNama" style="font-size: 18px; font-weight: 900; color: #111827; margin: 0 0 14px 0; line-height: 1.3;">-</p>
+
+            <div style="border-top: 1px dashed #d1d5db; padding-top: 14px; margin-bottom: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px;">
+                <div>
+                  <p style="font-size: 9px; color: #6b7280; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 4px 0;">Akses Masuk</p>
+                  <p id="adminTiketJumlah" style="font-size: 16px; font-weight: 900; color: #dc2626; margin: 0;">0 Orang</p>
+                </div>
+                <div style="text-align: right;">
+                  <p style="font-size: 9px; color: #6b7280; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 4px 0;">Anak (≤ 12 Thn)</p>
+                  <p id="adminTiketAnak" style="font-size: 15px; font-weight: 900; color: #111827; margin: 0;">-</p>
+                </div>
+              </div>
+              <div>
+                <p style="font-size: 9px; color: #6b7280; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 4px 0;">Kendaraan</p>
+                <p id="adminTiketKendaraan" style="font-size: 15px; font-weight: 900; color: #111827; margin: 0;">-</p>
+              </div>
+            </div>
+
+            <p style="font-size: 9px; color: #6b7280; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 4px 0;">Anggota Tambahan</p>
+            <p id="adminTiketAnggota" style="font-size: 13px; font-weight: 700; color: #1f2937; margin: 0; line-height: 1.5;">-</p>
+          </div>
+
+          <!-- FOOTER INSTRUKSI USHER -->
+          <div style="margin-top: 22px; text-align: center; border-top: 2px dashed #d1d5db; padding-top: 16px;">
+            <p style="font-size: 11px; color: #6b7280; font-weight: 600; margin: 0; line-height: 1.5;">
+              Screenshot atau Download tiket ini.<br>Tunjukkan kepada tim Usher saat kedatangan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOMBOL AKSI DOWNLOAD, PRINT, WA & TUTUP -->
+      <div class="w-full mt-5 flex flex-col gap-2.5">
+        <button type="button" id="btnDownloadTiketAdmin" onclick="downloadTiketAdmin()"
+          class="gold-gradient-btn w-full font-extrabold py-3.5 px-5 rounded-xl text-xs uppercase tracking-widest shadow-lg shadow-amber-500/20">
+          Download E-Tiket (PNG)
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="printTiketAdmin()"
+            class="bg-navy-900 hover:bg-slate-800 border border-slate-700 text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider">
+            Print Tiket
+          </button>
+          <a id="btnKirimWATiket" href="#" target="_blank" rel="noopener noreferrer"
+            class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center">
+            Buka Chat WA
+          </a>
+        </div>
+
+        <button type="button" onclick="tutupPreviewTiket()"
+          class="bg-slate-800/90 hover:bg-slate-700 text-slate-300 font-bold py-3 px-5 rounded-xl text-xs uppercase tracking-wider w-full">
+          Tutup
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>

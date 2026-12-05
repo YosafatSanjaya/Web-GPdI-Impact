@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>GPdI Impact</title>
+  <meta name="description"
+    content="Pendaftaran Ibadah Perayaan Natal 2026 GPdI Impact. Mari rayakan kasih karunia Tuhan bersama kami.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GPdI Impact">
+  <meta property="og:description" content="Informasi Layanan & Jadwal GPdI Impact.">
+  <meta property="og:image" content="https://gpdiimpact.vercel.app/images/gambar_home.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- 1. PRECONNECT & PRELOAD LCP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preload" as="image" href="images/logo_hitam.png" fetchpriority="high">
+  <link rel="preload" as="image" href="images/poster_closed.jpg" fetchpriority="high">
+
+  <!-- 2. CRITICAL CSS (Anti Render-Blocking & Custom Editorial Theme) -->
+  <style>
+    :root {
+      --bg-void: #050505;
+      --bg-card: #111111;
+      --bg-elevated: #181818;
+      --accent-volt: #D4FF33;
+      --accent-gold: #FBBF24;
+    }
+    body {
+      background-color: var(--bg-void);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+    .hidden { display: none; }
+    .slideshow-container { display: flex; width: 100%; height: 100%; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .slide-item { flex-shrink: 0; width: 100%; height: 100%; position: relative; }
+    .pill-volt {
+      background-color: var(--accent-volt);
+      color: #050505;
+      font-weight: 800;
+      border-radius: 9999px;
+      transition: all 0.25s ease;
+    }
+    .pill-volt:hover {
+      background-color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .nav-circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 10, 10, 0.75);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .nav-circle-btn:hover {
+      border-color: var(--accent-volt);
+      color: var(--accent-volt);
+      background: #000000;
+    }
+  </style>
+
+  <!-- 3. GOOGLE FONTS NON-BLOCKING (Syne + Plus Jakarta Sans) -->
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet">
+  </noscript>
+
+  <!-- 4. TAILWIND CONFIG & CDN -->
+  <script>
+    tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              volt: '#D4FF33',
+              gold: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706', 700: '#B45309' },
+              dark: { 900: '#050505', 800: '#111111', 700: '#1A1A1A' }
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 5. FONTAWESOME NON-BLOCKING -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    crossorigin="anonymous" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  </noscript>
+
+  <!-- 6. CSS LOKAL -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="antialiased selection:bg-volt selection:text-black bg-dark-900 text-white">
+
+  <!-- ===================================================================== -->
+  <!-- MINIMALIST EDITORIAL NAVBAR                                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 w-full bg-dark-900/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#" aria-label="Beranda GPdI Impact" class="flex items-center gap-3 shrink-0">
+        <img src="images/logo_hitam.png" alt="Logo GPdI Impact" width="160" height="68" fetchpriority="high"
+          decoding="sync" class="h-12 md:h-14 w-auto object-contain" onerror="this.style.display='none'">
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-8 text-xs font-extrabold uppercase tracking-[0.15em] text-gray-300">
+        <a href="#daftar-natal-section" id="nav-natal-desktop" class="hover:text-volt transition-colors">Natal 2026</a>
+        <a href="#wadah-ibadah" class="hover:text-volt transition-colors">Wadah Ibadah</a>
+        <a href="#layanan-diakonia" class="hover:text-volt transition-colors">Layanan</a>
+        <a href="https://alamdamai.vercel.app/public.html" target="_blank" rel="noopener noreferrer" class="hover:text-volt transition-colors">Diakonia</a>
+        <a href="#media-sosial" class="hover:text-volt transition-colors">Media Sosial</a>
+        <a href="#lokasi-gereja" class="hover:text-volt transition-colors">Lokasi</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/6281324282488" target="_blank" rel="noopener noreferrer"
+          aria-label="Hubungi Kami via WhatsApp"
+          class="pill-volt px-5 py-2.5 text-xs uppercase tracking-wider flex items-center gap-2">
+          <i class="fab fa-whatsapp text-sm" aria-hidden="true"></i>
+          <span class="hidden sm:inline">Hubungi Kami</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi"
+          class="lg:hidden nav-circle-btn text-sm focus:outline-none">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Navigasi Seluler"
+      class="hidden flex-col w-full bg-dark-900 border-t border-white/10 py-6 px-6 gap-4 text-left lg:hidden shadow-2xl absolute top-full left-0 uppercase text-xs font-extrabold tracking-widest">
+      <a href="#daftar-natal-section" id="nav-natal-mobile" class="mobile-link text-volt py-2 border-b border-white/5">Daftar Natal</a>
+      <a href="#wadah-ibadah" class="mobile-link text-gray-200 hover:text-volt py-2 border-b border-white/5">Wadah Ibadah</a>
+      <a href="#layanan-diakonia" class="mobile-link text-gray-200 hover:text-volt py-2 border-b border-white/5">Layanan & Pendaftaran</a>
+      <a href="https://alamdamai.vercel.app/public.html" target="_blank" rel="noopener noreferrer" class="mobile-link text-gray-200 hover:text-volt py-2 border-b border-white/5">Diakonia</a>
+      <a href="#media-sosial" class="mobile-link text-gray-200 hover:text-volt py-2 border-b border-white/5">Media Sosial</a>
+      <a href="#lokasi-gereja" class="mobile-link text-gray-200 hover:text-volt py-2">Lokasi & Kontak</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- EDITORIAL HERO SECTION + COLLAGE + TICKER TAPE                        -->
+    <!-- ===================================================================== -->
+    <section class="relative pt-10 pb-16 md:pt-16 md:pb-24 px-4 lg:px-8 max-w-7xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/15 bg-white/5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-volt mb-6">
+        <span>✦</span> A Family To Love • A Place To Belong
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-8xl font-extrabold leading-[0.95] tracking-tight text-white max-w-5xl mx-auto">
+        Welcome Home <span class="text-volt block mt-2">GPdI Impact</span>
+      </h1>
+
+      <p class="text-gray-300 text-sm md:text-base max-w-2xl mx-auto mt-6 leading-relaxed font-medium">
+        Komunitas orang percaya yang bertumbuh bersama di dalam hadirat Tuhan, membangun iman yang kokoh, dan menjadi berkat nyata bagi sesama di Rancaekek – Jatinangor.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a href="#wadah-ibadah" class="pill-volt px-7 py-3.5 text-xs uppercase tracking-widest">
+          Jadwal Ibadah
+        </a>
+        <a href="#daftar-natal-section" class="px-7 py-3.5 rounded-full border border-white/20 hover:border-volt text-white hover:text-volt text-xs font-extrabold uppercase tracking-widest transition-colors">
+          Info Natal 2026
+        </a>
+      </div>
+
+      <!-- Showcase Video Frame (Dibingkai Rounded Editorial seperti Referensi) -->
+      <div class="mt-12 relative rounded-[2rem] overflow-hidden border border-white/15 bg-dark-800 h-64 sm:h-96 md:h-[460px] shadow-2xl">
+        <video id="heroVideo" autoplay loop muted playsinline preload="none"
+          data-src="wadah_ibadah/IBADAH_RAYA_MINGGU/ibr-3.mp4"
+          class="w-full h-full object-cover">
+          <track kind="captions" src="data:text/vtt,WEBVTT" srclang="id" label="Tanpa Suara" default>
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
+        <div class="absolute bottom-5 left-6 right-6 flex flex-wrap items-center justify-between gap-2 text-left z-10">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-volt animate-pulse"></span> Ibadah Raya Minggu • 07.30 & 10.00 WIB
+          </span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gray-300">Jl. Rancaekek No. 219, Jatinangor</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIBBON BANNER PEMBATAS -->
+    <div class="w-full bg-volt text-black py-3 border-y border-white/10 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-around gap-4 text-[11px] font-extrabold uppercase tracking-[0.2em]">
+        <span>✦ IBADAH RAYA MINGGU</span>
+        <span>✦ IMPACT KIDS</span>
+        <span>✦ KOMSEL SUKACITA</span>
+        <span>✦ IMPACT GENERATION</span>
+        <span class="hidden md:inline">✦ PERAYAAN NATAL 2026</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEKSI EVENT SPESIAL: NATAL 2026 (GAYA 3 IKON + FEATURE CARD)          -->
+    <!-- ===================================================================== -->
+    <section id="daftar-natal-section" class="scroll-mt-24 py-20 px-4 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-volt text-xs font-extrabold uppercase tracking-[0.25em] block mb-2">Special Celebration</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase text-white">Perayaan Natal 2026</h2>
+      </div>
+
+      <!-- 3 Kolom Info Ikon Lingkaran (Terinspirasi Halaman 2 Referensi) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-12 text-center">
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 rounded-full border border-volt/50 bg-volt/10 text-volt flex items-center justify-center mb-3">
+            <i class="far fa-calendar-alt text-lg" aria-hidden="true"></i>
+          </div>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-white">Minggu, 13 Des 2026</p>
+          <p class="text-[11px] text-gray-400 mt-0.5">Save The Date</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 rounded-full border border-volt/50 bg-volt/10 text-volt flex items-center justify-center mb-3">
+            <i class="far fa-clock text-lg" aria-hidden="true"></i>
+          </div>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-white">09.30 & 16.00 WIB</p>
+          <p class="text-[11px] text-gray-400 mt-0.5">Sesi I & Sesi II</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-12 h-12 rounded-full border border-volt/50 bg-volt/10 text-volt flex items-center justify-center mb-3">
+            <i class="fas fa-map-marker-alt text-lg" aria-hidden="true"></i>
+          </div>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-white">GPdI Impact</p>
+          <p class="text-[11px] text-gray-400 mt-0.5">Rancaekek - Jatinangor</p>
+        </div>
+      </div>
+
+      <!-- Kartu Utama Banner Penutupan Natal -->
+      <div class="rounded-[2rem] bg-dark-800 border border-white/10 p-6 md:p-10 shadow-2xl">
+        <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+          <!-- Banner Gambar Registration Closed (LCP Priority) -->
+          <div class="w-full max-w-sm lg:w-5/12 rounded-2xl overflow-hidden border border-white/15 bg-dark-900 shrink-0">
+            <img src="images/poster_closed.jpeg"
+                 alt="Christmas 2026 Registration Closed - Kuota Terpenuhi"
+                 width="768" height="1024"
+                 fetchpriority="high" decoding="sync"
+                 class="w-full h-auto object-cover block"
+                 onerror="this.src='images/poster_natal.webp'">
+          </div>
+
+          <div class="w-full lg:w-7/12 text-center lg:text-left">
+            <span class="inline-block bg-volt text-black px-4 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-widest mb-4">
+              Registration Closed
+            </span>
+            <h3 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-white mb-4">
+              Kuota Pendaftaran Online Telah Terpenuhi
+            </h3>
+            <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-4">
+              Terima kasih banyak atas antusiasme dan kasih yang luar biasa dari Bapak, Ibu, dan Saudara/i semua. Mohon maaf bagi yang belum sempat mendaftar secara online, seluruh kuota Sesi I & Sesi II saat ini telah penuh.
+            </p>
+            <p class="text-gray-400 text-xs uppercase tracking-widest font-bold mb-8">
+              Butuh bantuan atau informasi lebih lanjut? Tim FOH kami siap melayani Anda.
+            </p>
+
+            <!-- Penampung ID Kuota Hidden (Menjaga kompatibilitas penuh natal.js) -->
+            <div class="hidden" aria-hidden="true">
+              <span id="kuotaPagiLuar">0</span>
+              <span id="kuotaSoreLuar">0</span>
+            </div>
+
+            <a href="https://wa.me/6285710105110?text=Halo%20FOH%20GPdI%20Impact,%20saya%20mau%20tanya%20info%20pendaftaran%20Ibadah%20Natal%202026"
+              target="_blank" rel="noopener noreferrer"
+              class="pill-volt inline-flex items-center justify-center gap-3 px-8 py-4 text-xs uppercase tracking-widest w-full sm:w-auto">
+              <i class="fab fa-whatsapp text-base" aria-hidden="true"></i> Hubungi FOH (0857-1010-5110)
+            </a>
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- KODE ASLI TOMBOL DAFTAR (SIMPAN UNTUK DIAKTIFKAN TAHUN DEPAN)
+        <button id="btnBukaFormNatal" onclick="bukaFormNatal()" class="pill-volt px-8 py-4 text-xs uppercase tracking-widest">
+          DAFTAR SEKARANG
+        </button>
+        =================================================================== -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- WADAH IBADAH & KEGIATAN (GAYA HORIZONTAL SPLIT RESOURCE CARDS)        -->
+    <!-- ===================================================================== -->
+    <section id="wadah-ibadah" class="scroll-mt-24 py-16 px-4 lg:px-8 max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 border-b border-white/10 pb-6">
+        <div>
+          <span class="text-volt text-xs font-extrabold uppercase tracking-[0.25em] block mb-2">Connect & Grow Together</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase text-white">Wadah Ibadah & Kegiatan</h2>
+        </div>
+        <p class="text-gray-400 text-xs md:text-sm max-w-sm">
+          Temukan komunitas tempat Anda bertumbuh, bersekutu, dan melayani bersama setiap minggunya.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- 1. IBADAH RAYA -->
+        <div class="rounded-3xl bg-dark-800 border border-white/10 overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch group hover:border-white/25 transition-colors">
+          <div class="md:col-span-5 relative h-64 md:h-auto min-h-[240px] bg-black overflow-hidden">
+            <div id="slider-ibadah-raya" class="slideshow-container w-full h-full"></div>
+            <div class="absolute bottom-3 right-3 flex gap-2 z-20">
+              <button type="button" onclick="geserSlide('slider-ibadah-raya', -1)" aria-label="Slide Sebelumnya Ibadah Raya" class="nav-circle-btn">
+                <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i>
+              </button>
+              <button type="button" onclick="geserSlide('slider-ibadah-raya', 1)" aria-label="Slide Selanjutnya Ibadah Raya" class="nav-circle-btn">
+                <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-volt mb-2">Setiap Hari Minggu</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mb-3">Ibadah Raya</h3>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+              Ibadah Raya umum yang dipenuhi kuasa pujian, penyembahan, dan pengajaran firman Tuhan bagi seluruh jemaat.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="pill-volt px-4 py-1.5 text-[11px] uppercase tracking-wider">Ibadah I • 07.30 WIB</span>
+              <span class="px-4 py-1.5 rounded-full border border-white/20 text-white text-[11px] font-bold uppercase tracking-wider">Ibadah II • 10.00 WIB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. IMPACT KIDS -->
+        <div class="rounded-3xl bg-dark-800 border border-white/10 overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch group hover:border-white/25 transition-colors">
+          <div class="md:col-span-5 relative h-64 md:h-auto min-h-[240px] bg-black overflow-hidden">
+            <div id="slider-impact-kids" class="slideshow-container w-full h-full"></div>
+            <div class="absolute bottom-3 right-3 flex gap-2 z-20">
+              <button type="button" onclick="geserSlide('slider-impact-kids', -1)" aria-label="Slide Sebelumnya Impact Kids" class="nav-circle-btn">
+                <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i>
+              </button>
+              <button type="button" onclick="geserSlide('slider-impact-kids', 1)" aria-label="Slide Selanjutnya Impact Kids" class="nav-circle-btn">
+                <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-volt mb-2">Setiap Hari Minggu</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mb-3">Impact Kids</h3>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+              Ibadah Anak Sekolah Minggu yang kreatif, interaktif, dan penuh sukacita untuk membangun generasi anak yang cinta Tuhan sejak dini.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="pill-volt px-4 py-1.5 text-[11px] uppercase tracking-wider">Sesi I • 07.30 WIB</span>
+              <span class="px-4 py-1.5 rounded-full border border-white/20 text-white text-[11px] font-bold uppercase tracking-wider">Sesi II • 10.00 WIB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. KOMSEL SUKACITA -->
+        <div id="komsel-sukacita" class="scroll-mt-24 rounded-3xl bg-dark-800 border border-white/10 overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch group hover:border-white/25 transition-colors">
+          <div class="md:col-span-5 relative h-64 md:h-auto min-h-[240px] bg-black overflow-hidden">
+            <div id="slider-komsel-sukacita" class="slideshow-container w-full h-full"></div>
+            <div class="absolute bottom-3 right-3 flex gap-2 z-20">
+              <button type="button" onclick="geserSlide('slider-komsel-sukacita', -1)" aria-label="Slide Sebelumnya Komsel Sukacita" class="nav-circle-btn">
+                <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i>
+              </button>
+              <button type="button" onclick="geserSlide('slider-komsel-sukacita', 1)" aria-label="Slide Selanjutnya Komsel Sukacita" class="nav-circle-btn">
+                <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-volt mb-2">Setiap Hari Selasa</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mb-3">Komsel Sukacita</h3>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+              Wadah persekutuan khusus kaum ibu untuk saling mendoakan, menguatkan, dan bertumbuh bersama di dalam kasih Tuhan.
+            </p>
+            <div>
+              <span class="pill-volt inline-block px-4 py-1.5 text-[11px] uppercase tracking-wider">Selasa • Pukul 17.30 WIB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. IMPACT GENERATION -->
+        <div class="rounded-3xl bg-dark-800 border border-white/10 overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch group hover:border-white/25 transition-colors">
+          <div class="md:col-span-5 relative h-64 md:h-auto min-h-[240px] bg-black overflow-hidden">
+            <div id="slider-impact-generation" class="slideshow-container w-full h-full"></div>
+            <div class="absolute bottom-3 right-3 flex gap-2 z-20">
+              <button type="button" onclick="geserSlide('slider-impact-generation', -1)" aria-label="Slide Sebelumnya Impact Generation" class="nav-circle-btn">
+                <i class="fas fa-arrow-left text-xs" aria-hidden="true"></i>
+              </button>
+              <button type="button" onclick="geserSlide('slider-impact-generation', 1)" aria-label="Slide Selanjutnya Impact Generation" class="nav-circle-btn">
+                <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-volt mb-2">Setiap Hari Jumat</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mb-3">Impact Generation</h3>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+              Persekutuan pemuda dan remaja yang berapi-api di dalam Tuhan untuk membawa dampak positif bagi generasi masa kini.
+            </p>
+            <div>
+              <span class="pill-volt inline-block px-4 py-1.5 text-[11px] uppercase tracking-wider">Jumat • Pukul 18.00 WIB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- GEMBALA SIDANG (GAYA EDITORIAL "PASTORS / HOSTS")                     -->
+    <!-- ===================================================================== -->
+    <section class="py-16 px-4 lg:px-8 max-w-6xl mx-auto">
+      <div class="rounded-[2rem] bg-dark-800 border border-white/10 p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-4 flex justify-center">
+          <div class="w-56 h-64 sm:w-64 sm:h-72 rounded-2xl overflow-hidden border border-white/15 bg-dark-900 relative group">
+            <img src="images/gembala-sidang.webp" alt="Pdt. Corry Maukar" width="256" height="256" loading="lazy"
+              decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4">
+              <p class="text-[10px] font-extrabold uppercase tracking-widest text-volt">Senior Pastor</p>
+              <p class="text-white font-bold text-sm">Pdt. Corry Maukar</p>
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-8 text-center md:text-left">
+          <span class="text-volt text-xs font-extrabold uppercase tracking-[0.25em] block mb-2">Our Shepherd</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase text-white mb-4">Pdt. Corry Maukar</h2>
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
+            “Membawa visi dan misi Tuhan untuk memberkati Rancaekek – Jatinangor dan sekitarnya melalui pengajaran firman yang hidup dan komunitas yang saling membangun.”
+          </p>
+          <div class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-gray-400">
+            <span class="w-8 h-[1px] bg-volt"></span> GPdI Impact 
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LAYANAN & PENDAFTARAN (GAYA "WHY US?" ARROW LIST + ROUNDED VISUAL)    -->
+    <!-- ===================================================================== -->
+    <section id="layanan-diakonia" class="scroll-mt-24 py-16 px-4 lg:px-8 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <span class="text-volt text-xs font-extrabold uppercase tracking-[0.25em] block mb-2">Get Plugged In</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase text-white mb-4">Layanan & Pendaftaran</h2>
+          <p class="text-gray-300 text-sm mb-8 max-w-xl">
+            Kami rindu melayani setiap musim kehidupan Anda. Pilih layanan pastoral atau pendaftaran keanggotaan jemaat secara langsung melalui formulir resmi di bawah ini:
+          </p>
+
+          <div class="divide-y divide-white/15 border-y border-white/15">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeSsNr6tErD72I_hVEANuslLU5skHHHN_fCfcRtc5dbuMDbJQ/viewform?usp=header"
+              target="_blank" rel="noopener noreferrer"
+              class="py-5 flex items-center justify-between group hover:pl-2 transition-all">
+              <div class="flex items-center gap-4">
+                <span class="text-xs font-extrabold text-volt">01</span>
+                <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white group-hover:text-volt transition-colors">Pendaftaran Baptisan Air</h3>
+              </div>
+              <i class="fas fa-arrow-right text-sm text-gray-400 group-hover:text-volt transition-colors" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeRT7ajwYK4YGNjt0MpUGHFHH1ehzNBuyAGOdkODzKsnNoLOw/viewform?usp=header"
+              target="_blank" rel="noopener noreferrer"
+              class="py-5 flex items-center justify-between group hover:pl-2 transition-all">
+              <div class="flex items-center gap-4">
+                <span class="text-xs font-extrabold text-volt">02</span>
+                <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white group-hover:text-volt transition-colors">Penyerahan Anak</h3>
+              </div>
+              <i class="fas fa-arrow-right text-sm text-gray-400 group-hover:text-volt transition-colors" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe3iKP7YEtV3f966je244leSt2jple_7TGcBtUSFMG-rhnhKA/viewform?usp=header"
+              target="_blank" rel="noopener noreferrer"
+              class="py-5 flex items-center justify-between group hover:pl-2 transition-all">
+              <div class="flex items-center gap-4">
+                <span class="text-xs font-extrabold text-volt">03</span>
+                <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white group-hover:text-volt transition-colors">Pendaftaran Pelayan Tuhan</h3>
+              </div>
+              <i class="fas fa-arrow-right text-sm text-gray-400 group-hover:text-volt transition-colors" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScdHyyNx0hmxYBOVc1izovqX5_1JXFVinlTcnVDfSbO5FU0yA/viewform?usp=header"
+              target="_blank" rel="noopener noreferrer"
+              class="py-5 flex items-center justify-between group hover:pl-2 transition-all">
+              <div class="flex items-center gap-4">
+                <span class="text-xs font-extrabold text-volt">04</span>
+                <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white group-hover:text-volt transition-colors">Pendataan Jemaat Baru</h3>
+              </div>
+              <i class="fas fa-arrow-right text-sm text-gray-400 group-hover:text-volt transition-colors" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bingkai Visual Asimetris Ala "WHY US?" Referensi -->
+        <div class="lg:col-span-5">
+          <div class="rounded-[3rem] bg-gradient-to-br from-dark-800 to-dark-900 border border-white/15 p-8 text-center relative overflow-hidden">
+            <div class="w-16 h-16 rounded-full bg-volt text-black flex items-center justify-center mx-auto mb-6 text-2xl font-black">
+              <i class="fas fa-hands-helping" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-display text-2xl font-extrabold uppercase text-white mb-3">Pelayanan Diakonia</h3>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+              Akses informasi transparansi pelayanan kasih dan dukungan diakonia jemaat GPdI Impact secara langsung.
+            </p>
+            <a href="https://alamdamai.vercel.app/public.html" target="_blank" rel="noopener noreferrer"
+              class="pill-volt inline-flex items-center gap-2 px-7 py-3 text-xs uppercase tracking-widest">
+              Buka Portal Diakonia <i class="fas fa-external-link-alt text-[10px]" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPTURE QUOTE BANNER                                                -->
+    <!-- ===================================================================== -->
+    <section class="py-16 px-4 lg:px-8 max-w-4xl mx-auto text-center">
+      <p class="text-volt text-[11px] font-extrabold uppercase tracking-[0.25em] mb-4">Yohanes 1:5</p>
+      <blockquote class="font-display text-xl sm:text-3xl font-bold text-white leading-snug">
+        “Terang itu bercahaya di dalam kegelapan dan kegelapan itu tidak menguasainya.”
+      </blockquote>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- EDITORIAL FOOTER                                                      -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/10 bg-black pt-16 pb-12 px-4 lg:px-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <div class="md:col-span-4">
+        <img src="images/logo_hitam.png" alt="Logo GPdI Impact Footer" width="129" height="56" loading="lazy"
+          decoding="async" class="h-14 w-auto object-contain mb-4" onerror="this.style.display='none'">
+        <p class="text-gray-400 text-xs leading-relaxed max-w-xs">
+          Gereja Pantekosta di Indonesia (GPdI) Impact. Bertumbuh dalam iman, pengharapan, dan kasih.
+        </p>
+      </div>
+
+      <div id="lokasi-gereja" class="scroll-mt-24 md:col-span-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-volt mb-4">Lokasi Kami</h3>
+        <p class="text-gray-300 text-sm leading-relaxed">
+          Jl. Rancaekek No.219, Mekargalih,<br>
+          Kec. Jatinangor, Kabupaten Sumedang,<br>
+          Jawa Barat 45363, Indonesia
+        </p>
+      </div>
+
+      <div id="kontak-gereja" class="scroll-mt-24 md:col-span-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-volt mb-4">Kontak & Media Sosial</h3>
+        <div id="media-sosial" class="space-y-3 text-sm">
+          <a href="tel:081324282488" aria-label="Telepon Sekretariat 0813-2428-2488"
+            class="text-gray-300 hover:text-volt flex items-center gap-3 transition-colors">
+            <i class="fas fa-phone-alt w-4 text-volt" aria-hidden="true"></i> 0813-2428-2488 (Telepon)
+          </a>
+          <a href="https://wa.me/6281324282488" target="_blank" rel="noopener noreferrer"
+            aria-label="WhatsApp Sekretariat 0813-2428-2488"
+            class="text-gray-300 hover:text-volt flex items-center gap-3 transition-colors">
+            <i class="fab fa-whatsapp w-4 text-volt" aria-hidden="true"></i> 0813-2428-2488 (WhatsApp)
+          </a>
+          <a href="https://instagram.com/gpdiimpact" target="_blank" rel="noopener noreferrer"
+            class="text-gray-300 hover:text-volt flex items-center gap-3 transition-colors">
+            <i class="fab fa-instagram w-4 text-volt" aria-hidden="true"></i> @gpdiimpact
+          </a>
+          <a href="https://www.youtube.com/@GPdI-IMPACT" target="_blank" rel="noopener noreferrer"
+            class="text-gray-300 hover:text-volt flex items-center gap-3 transition-colors">
+            <i class="fab fa-youtube w-4 text-volt" aria-hidden="true"></i> GPdI Impact
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+      <p>© 1999 – 2026 GPdI Impact. All rights reserved.</p>
+      <p class="uppercase tracking-widest text-[10px] text-gray-400">Rancaekek • Jatinangor</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PENDAFTARAN (UTUH UNTUK REUSE TAHUN DEPAN)                      -->
+  <!-- ===================================================================== -->
+  <div id="modalNatal" role="dialog" aria-modal="true" aria-labelledby="judulModalNatal"
+    class="fixed inset-0 z-[100] bg-black/80 hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+    <div
+      class="bg-dark-900 border border-white/20 rounded-3xl shadow-2xl w-full max-w-lg h-[85vh] flex flex-col transform scale-95 transition-transform duration-300"
+      id="boxNatal">
+      <div id="loadingOverlay"
+        class="absolute inset-0 bg-dark-900/95 z-50 hidden flex-col items-center justify-center rounded-3xl transition-opacity duration-300">
+        <i class="fas fa-circle-notch fa-spin text-6xl text-volt mb-5" aria-hidden="true"></i>
+        <p class="text-white font-black text-xl animate-pulse">Menyiapkan Tiket</p>
+        <p class="text-gray-400 text-sm mt-2 font-medium">Mohon jangan tutup halaman ini</p>
+      </div>
+      <div
+        class="bg-dark-800 border-b border-white/10 p-5 flex justify-between items-center shrink-0 rounded-t-3xl">
+        <h3 id="judulModalNatal" class="text-xl font-black text-white uppercase tracking-wider">Pendaftaran Natal</h3>
+        <button type="button" onclick="tutupFormNatal()" aria-label="Tutup Formulir Pendaftaran"
+          class="text-gray-400 hover:text-volt transition-colors text-3xl leading-none">×</button>
+      </div>
+      <div class="overflow-y-auto flex-1 p-6 custom-scrollbar">
+        <form id="formNatal" class="space-y-5" onsubmit="submitNatal(event)">
+          <div><label for="inputSesiNatal" class="block text-gray-300 text-sm font-semibold mb-2">Pilihan Ibadah
+              *</label><select id="inputSesiNatal" required
+              class="w-full bg-dark-800 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-volt appearance-none">
+              <option value="" disabled selected>-- Pilih Sesi Ibadah --</option>
+              <option value="Pagi">Ibadah I (09.30)</option>
+              <option value="Sore">Ibadah II (16.00)</option>
+            </select></div>
+          <div><label for="inputWANatal" class="block text-gray-300 text-sm font-semibold mb-2">Nomor Telepon / WA
+              *</label><input type="text" id="inputWANatal" required maxlength="15" pattern="[0-9]+"
+              class="w-full bg-dark-800 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-volt"
+              placeholder="08123456789"></div>
+          <div>
+            <label for="inputNamaNatal" class="block text-gray-300 text-sm font-semibold mb-2">Nama Pendaftar Utama
+              *</label>
+            <input type="text" id="inputNamaNatal" required maxlength="50" pattern="[a-zA-Z\s]+"
+              title="Hanya boleh diisi huruf dan spasi"
+              class="w-full bg-dark-800 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-volt"
+              placeholder="Nama Anda (Hanya Huruf)">
+          </div>
+          <div>
+            <label for="inputJumlahNatal" class="block text-gray-300 text-sm font-semibold mb-2">Jumlah Orang (Max 7)
+              *</label>
+            <input type="number" id="inputJumlahNatal" required min="1" max="7" oninput="renderFormAnggota()"
+              class="w-full bg-dark-800 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-volt"
+              placeholder="Maksimal 7">
+          </div>
+          <div>
+            <label for="inputAnakNatal" class="block text-gray-300 text-sm font-semibold mb-2">Bawa Anak (Usia ≤ 12
+              Tahun)?</label>
+            <select id="inputAnakNatal"
+              class="w-full bg-dark-800 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-volt appearance-none">
+              <option value="0" selected>Tidak ada (0)</option>
+              <option value="1">1 Anak</option>
+              <option value="2">2 Anak</option>
+              <option value="3">3 Anak</option>
+              <option value="4">4 Anak</option>
+              <option value="5">5 Anak</option>
+            </select>
+          </div>
+          <div><label for="inputJenisKendaraan" class="block text-gray-300 text-sm font-semibold mb-2">Jenis Kendaraan
+              *</label><select id="inputJenisKendaraan" required onchange="toggleKendaraan()"
+              class="w-full bg-dark-800 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-volt appearance-none">
+              <option value="" disabled selected>-- Pilih Kendaraan --</option>
+              <option value="Kendaraan Umum">Kendaraan Umum</option>
+              <option value="Motor">Motor</option>
+              <option value="Mobil">Mobil</option>
+            </select></div>
+          <div id="boxJumlahKendaraan" class="hidden"><label for="inputJmlKendaraan"
+              class="block text-gray-300 text-sm font-semibold mb-2" id="labelJmlKendaraan">Jumlah Kendaraan
+              *</label><input type="number" id="inputJmlKendaraan" min="1" max="5"
+              class="w-full bg-dark-800 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-volt"
+              placeholder="Berapa kendaraan?"></div>
+          <div id="containerAnggotaNatal" class="space-y-3"></div>
+          <p id="errorMsg" class="text-red-500 text-sm hidden font-semibold text-center"></p>
+          <div class="pt-4 border-t border-white/10 pb-4">
+            <button type="submit" id="btnSubmitNatal"
+              class="pill-volt w-full py-3.5 text-xs uppercase tracking-widest flex items-center justify-center gap-2">
+              <span>Ambil Tiket</span> <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+            </button>
+            <p class="text-[10px] text-gray-400 mt-2 text-center">This site is protected by reCAPTCHA and the Google <a
+                href="https://policies.google.com/privacy" class="underline">Privacy Policy</a> and <a
+                href="https://policies.google.com/terms" class="underline">Terms of Service</a> apply.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL TIKET (RAPI & TIDAK TUMPANG TINDIH)                             -->
+  <!-- ===================================================================== -->
+  <div id="modalTiket"
+    class="fixed inset-0 z-[110] bg-black/95 hidden flex-col items-center justify-start overflow-y-auto py-12 px-4 opacity-0 transition-opacity duration-500 custom-scrollbar">
+    <div class="m-auto w-full max-w-[360px] flex flex-col items-center">
+      <p class="text-volt font-bold mb-4 animate-bounce text-center"><i class="fas fa-check-circle"
+          aria-hidden="true"></i> Pendaftaran Berhasil!</p>
+
+      <div id="areaPrintTiket" class="relative overflow-hidden rounded-[20px] bg-white shadow-2xl"
+        style="width: 100%; font-family: 'Inter', sans-serif; border: 4px solid rgba(245, 158, 11, 0.15);">
+
+        <div
+          style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(245,158,11,0.2) 0%, rgba(255,255,255,0) 70%); border-radius: 50%;">
+        </div>
+
+        <div
+          style="background: linear-gradient(135deg, #111111, #222222); padding: 24px 20px; text-align: center; border-bottom: 4px solid #dc2626;">
+          <img src="images/logo_hitam.png" width="104" height="45" loading="lazy" decoding="async"
+            style="height: 45px; margin: 0 auto 12px auto; filter: invert(1) brightness(100);" alt="Logo GPdI Tiket"
+            onerror="this.style.display='none'">
+          <h2 style="font-size: 22px; font-weight: 900; color: #ffffff; margin: 0; letter-spacing: 2px;">E-TIKET NATAL
+          </h2>
+          <p style="font-size: 11px; font-weight: 800; color: #FBBF24; margin: 6px 0 0 0; letter-spacing: 1px;">GPdI
+            IMPACT 2026</p>
+        </div>
+
+        <div
+          style="padding: 28px 24px; position: relative; background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 12px 12px;">
+          <p
+            style="font-size: 11px; font-weight: 800; color: #9ca3af; letter-spacing: 3px; text-align: center; margin: 0 0 8px 0;">
+            NOMOR URUT</p>
+          <p style="font-size: 68px; font-weight: 900; color: #dc2626; text-align: center; margin: 0 0 20px 0; line-height: 1; text-shadow: 2px 2px 0px rgba(220, 38, 38, 0.1);"
+            id="tiketNoUrut">000</p>
+
+          <div style="text-align: center; margin-bottom: 24px;">
+            <span
+              style="background-color: #FBBF24; color: #000; padding: 6px 20px; border-radius: 20px; font-weight: 900; font-size: 13px; display: inline-block; box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.3);"
+              id="tiketSesi">SESI 1 (09.30)</span>
+          </div>
+
+          <div
+            style="background-color: #ffffff; border: 1px solid #e5e7eb; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); padding: 18px; border-radius: 16px; text-align: left; position: relative; z-index: 10;">
+            <p style="font-size: 10px; color: #6b7280; font-weight: 800; text-transform: uppercase; margin: 0 0 4px 0;">
+              Pendaftar Utama</p>
+            <p style="font-size: 18px; font-weight: 900; color: #111; margin: 0 0 16px 0;" id="tiketNama">-</p>
+
+            <div style="border-top: 1px dashed #d1d5db; padding-top: 14px; margin-bottom: 14px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <div>
+                  <p
+                    style="font-size: 9px; color: #6b7280; font-weight: 800; text-transform: uppercase; margin: 0 0 4px 0;">
+                    Akses Masuk</p>
+                  <p style="font-size: 16px; font-weight: 900; color: #dc2626; margin: 0;" id="tiketJumlah">0 Orang</p>
+                </div>
+                <div style="text-align: right;">
+                  <p
+                    style="font-size: 9px; color: #6b7280; font-weight: 800; text-transform: uppercase; margin: 0 0 4px 0;">
+                    Anak (≤ 12 Thn)</p>
+                  <p style="font-size: 15px; font-weight: 900; color: #111; margin: 0;" id="tiketAnak">-</p>
+                </div>
+              </div>
+              <div>
+                <p
+                  style="font-size: 9px; color: #6b7280; font-weight: 800; text-transform: uppercase; margin: 0 0 4px 0;">
+                  Kendaraan</p>
+                <p style="font-size: 15px; font-weight: 900; color: #111; margin: 0;" id="tiketKendaraan">-</p>
+              </div>
+            </div>
+
+            <p style="font-size: 9px; color: #6b7280; font-weight: 800; text-transform: uppercase; margin: 0 0 4px 0;">
+              Anggota Tambahan</p>
+            <p style="font-size: 12px; font-weight: 600; color: #4b5563; font-style: italic; margin: 0; line-height: 1.5;"
+              id="tiketAnggota">-</p>
+          </div>
+          <div style="margin-top: 24px; text-align: center; border-top: 2px dashed #d1d5db; padding-top: 16px;">
+            <p style="font-size: 11px; color: #6b7280; font-weight: 600; margin: 0;">Screenshot atau Download tiket
+              ini.<br>Tunjukkan kepada tim Usher saat kedatangan.</p>
+          </div>
+        </div>
+      </div>
+      <p style="font-size: 10px; color: #9ca3af; margin: 16px 0 0 0; font-weight: 500; text-align: center;">Tunjukkan
+        tiket ini saat memasuki area Ibadah.</p>
+      <div class="w-full mt-6 flex flex-col gap-3">
+        <button type="button" onclick="downloadTiketAsImage()"
+          class="pill-volt py-4 px-6 w-full flex items-center justify-center gap-2 text-xs uppercase tracking-widest"><i
+            class="fas fa-download" aria-hidden="true"></i> DOWNLOAD TIKET</button>
+        <button type="button" onclick="tutupTiket()"
+          class="bg-dark-800 text-gray-300 font-bold py-3 px-6 rounded-full w-full hover:bg-dark-700 transition-colors text-xs uppercase tracking-widest">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panggil Semua Modul JS dengan defer -->
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/slider.js" defer></script>
+  <script src="assets/js/natal.js" defer></script>
+</body>
+
+</html>  
