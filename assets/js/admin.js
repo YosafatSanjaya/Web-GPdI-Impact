@@ -132,6 +132,9 @@ window.submitLoginAdmin = async function (e) {
             }
 
             renderAdminTable();
+            if (typeof window.onSuperAdminLoggedIn === 'function') {
+                window.onSuperAdminLoggedIn(adminPasswordTemp);
+            }
         } else {
             errMsg.innerText = "Akses Ditolak: Kata sandi tidak sesuai, tanya Ka Yos.";
             errMsg.classList.remove('hidden');
@@ -151,6 +154,9 @@ window.submitLoginAdmin = async function (e) {
 window.keluarAdmin = function () {
     adminPasswordTemp = "";
     adminDataCache = { Pagi: [], Sore: [] };
+    if (typeof window.resetLombaSession === 'function') {
+        window.resetLombaSession();
+    }
     document.getElementById('admin-dashboard').classList.add('hidden');
     const loginScreen = document.getElementById('admin-login-screen');
     const input = document.getElementById('inputPassAdmin');
@@ -190,6 +196,9 @@ window.loadAdminData = async function () {
             adminDataCache.Pagi = data.pagi || [];
             adminDataCache.Sore = data.sore || [];
             renderAdminTable();
+            if (typeof window.onSuperAdminLoggedIn === 'function') {
+                window.onSuperAdminLoggedIn(adminPasswordTemp);
+            }
         } else {
             keluarAdmin();
         }

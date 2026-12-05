@@ -58,6 +58,59 @@
       will-change: opacity, transform;
       transition: opacity 1.2s ease-in-out, transform 6s ease-out;
     }
+    input[type="range"].gold-slider {
+      accent-color: #F59E0B;
+    }
+    .lightbox-zoom-img {
+      transition: transform 0.2s ease;
+    }
+
+    /* ============================================================
+       GLOBAL INPUT / FORM CONTRAST FIX (SEMUA TAB & MODAL ADMIN)
+       Menjamin teks ketikan, placeholder, dropdown & autofill 100%
+       terbaca jelas tanpa pernah terjadi teks putih di background putih
+    ============================================================ */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+    select,
+    textarea {
+      background-color: #0b1324 !important;
+      color: #f8fafc !important;
+      caret-color: #fbbf24 !important;
+      color-scheme: dark;
+      -webkit-text-fill-color: #f8fafc !important;
+    }
+    select option,
+    select optgroup {
+      background-color: #0b1324 !important;
+      color: #f8fafc !important;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8 !important;
+      opacity: 1 !important;
+      -webkit-text-fill-color: #94a3b8 !important;
+    }
+    input:focus:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    select:focus,
+    textarea:focus {
+      outline: none !important;
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active,
+    select:-webkit-autofill,
+    textarea:-webkit-autofill {
+      -webkit-text-fill-color: #f8fafc !important;
+      -webkit-box-shadow: 0 0 0px 1000px #0b1324 inset !important;
+      box-shadow: 0 0 0px 1000px #0b1324 inset !important;
+      caret-color: #fbbf24 !important;
+      transition: background-color 9999s ease-in-out 0s;
+    }
+    #inputSkorKostum {
+      color: #fcd34d !important;
+      -webkit-text-fill-color: #fcd34d !important;
+    }
     @media print {
       body {
         background: #ffffff !important;
@@ -82,33 +135,31 @@
     }
   </style>
 
-  <!-- 4. Tailwind Config & CDN -->
+  <!-- 4. Tailwind CDN & Config (CDN wajib dimuat sebelum tailwind.config) -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind = {
-      config: {
-        theme: {
-          extend: {
-            colors: {
-              navy: {
-                950: '#04070d',
-                900: '#0a101d',
-                800: '#111a2e',
-                700: '#1e293b'
-              },
-              gold: {
-                300: '#FDE68A',
-                400: '#FBBF24',
-                500: '#D97706',
-                600: '#B45309',
-                700: '#92400E'
-              }
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#04070d',
+              900: '#0a101d',
+              800: '#111a2e',
+              700: '#1e293b'
+            },
+            gold: {
+              300: '#FDE68A',
+              400: '#FBBF24',
+              500: '#D97706',
+              600: '#B45309',
+              700: '#92400E'
             }
           }
         }
       }
     };
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body class="antialiased selection:bg-amber-500 selection:text-black">
@@ -165,20 +216,33 @@
         </div>
       </div>
 
-      <div class="bg-navy-900/95 backdrop-blur-2xl rounded-t-[2.25rem] px-7 pt-8 pb-10 sm:pb-8 border-t border-amber-500/20 shadow-[0_-15px_40px_rgba(0,0,0,0.5)]">
-        <div class="mb-6">
+      <div class="bg-navy-900/95 backdrop-blur-2xl rounded-t-[2.25rem] px-7 pt-7 pb-10 sm:pb-8 border-t border-amber-500/20 shadow-[0_-15px_40px_rgba(0,0,0,0.5)]">
+        <div class="mb-5">
           <h2 class="text-2xl font-extrabold text-white tracking-tight">Welcome Back</h2>
-          <p class="text-slate-400 text-xs mt-1">Masukkan kata sandi otorisasi untuk membuka absensi jemaat.</p>
+          <p id="loginSubtitleText" class="text-slate-400 text-xs mt-1">Masukkan kata sandi otorisasi untuk membuka absensi jemaat.</p>
         </div>
 
-        <form onsubmit="submitLoginAdmin(event)" class="space-y-5">
-          <div class="bg-navy-950/90 border border-slate-800 focus-within:border-amber-500 rounded-2xl px-4 py-3">
+        <!-- SWITCH MODE LOGIN: PANITIA/ADMIN vs TIM LOMBA FOTO (PIN) -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 mb-5 bg-navy-950/90 rounded-xl border border-slate-800">
+          <button type="button" id="btnModeLoginAdmin" onclick="switchLoginMode('admin')"
+            class="gold-gradient-btn py-2.5 px-3 rounded-lg text-[11px] font-extrabold uppercase tracking-wider shadow">
+            Panitia / Admin
+          </button>
+          <button type="button" id="btnModeLoginLomba" onclick="switchLoginMode('lomba')"
+            class="text-slate-400 hover:text-white py-2.5 px-3 rounded-lg text-[11px] font-bold uppercase tracking-wider">
+            Lomba Foto (PIN)
+          </button>
+        </div>
+
+        <!-- FORM 1: LOGIN ADMIN / USHER (EXISTING) -->
+        <form id="formLoginAdmin" onsubmit="submitLoginAdmin(event)" class="space-y-5">
+          <div class="bg-[#0b1324] border border-slate-700 focus-within:border-amber-500 rounded-2xl px-4 py-3">
             <label for="inputPassAdmin" class="block text-[10px] font-bold uppercase tracking-wider text-amber-400/90 mb-1">
               Password Akses Admin
             </label>
             <div class="relative flex items-center">
               <input type="password" id="inputPassAdmin" required
-                class="w-full bg-transparent pr-10 py-1 text-sm text-white placeholder-slate-600 focus:outline-none"
+                class="w-full pr-10 py-1 text-sm text-white placeholder-slate-400 focus:outline-none"
                 placeholder="••••••••••••">
               <button type="button" onclick="toggleLihatPass()" id="btnTogglePass" aria-label="Tampilkan atau Sembunyikan Password"
                 class="absolute right-0 p-1.5 text-slate-400 hover:text-amber-400 focus:outline-none">
@@ -204,7 +268,55 @@
 
           <div class="pt-3 border-t border-slate-800/80 text-center">
             <p class="text-[11px] text-slate-400 font-medium">
-              Sistem Verifikasi Kehadiran Jemaat • GPdI Impact
+              Sistem Verifikasi Kehadiran & Lomba Foto • GPdI Impact
+            </p>
+          </div>
+        </form>
+
+        <!-- FORM 2: LOGIN TIM LOMBA FOTO BAJU NUSANTARA (PIN / PASSWORD) -->
+        <form id="formLoginLomba" onsubmit="submitLoginLomba(event)" class="hidden space-y-4">
+          <div class="bg-[#0b1324] border border-slate-700 focus-within:border-amber-500 rounded-2xl px-4 py-3">
+            <label for="selectRoleLombaLogin" class="block text-[10px] font-bold uppercase tracking-wider text-amber-400/90 mb-1.5">
+              Pilih Peran / Identitas
+            </label>
+            <select id="selectRoleLombaLogin" required
+              class="w-full py-1 text-sm font-bold text-white focus:outline-none cursor-pointer">
+              <option value="cameraman">Cameraman (Upload Foto Peserta)</option>
+              <option value="juri_1">Juri 1 (Penilaian Lomba)</option>
+              <option value="juri_2">Juri 2 (Penilaian Lomba)</option>
+              <option value="juri_3">Juri 3 (Penilaian Lomba)</option>
+              <option value="super_admin">Super Admin (Rekap &amp; Klasemen)</option>
+            </select>
+          </div>
+
+          <div class="bg-[#0b1324] border border-slate-700 focus-within:border-amber-500 rounded-2xl px-4 py-3">
+            <label for="inputPinLombaLogin" class="block text-[10px] font-bold uppercase tracking-wider text-amber-400/90 mb-1">
+              Password / PIN Akses Peran
+            </label>
+            <div class="relative flex items-center">
+              <input type="password" id="inputPinLombaLogin" autocomplete="off" required
+                class="w-full pr-10 py-1 text-sm text-white placeholder-slate-400 focus:outline-none tracking-wide"
+                placeholder="Masukkan password / PIN akses...">
+              <button type="button" onclick="toggleInputPasswordVisibility('inputPinLombaLogin', this)" aria-label="Tampilkan atau Sembunyikan Password"
+                class="absolute right-0 p-1.5 text-slate-400 hover:text-amber-400 focus:outline-none">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p id="loginLombaErrorMsg" class="hidden text-red-400 text-xs font-medium text-center"></p>
+
+          <button type="submit" id="btnSubmitLoginLomba"
+            class="gold-gradient-btn w-full font-extrabold py-4 rounded-2xl text-xs uppercase tracking-widest shadow-lg shadow-amber-500/25 active:scale-[0.99]">
+            Masuk Lomba Foto Nusantara
+          </button>
+
+          <div class="pt-3 border-t border-slate-800/80 text-center">
+            <p class="text-[11px] text-slate-400 font-medium">
+              Penilaian Lomba Foto Baju Nusantara • Natal 2026
             </p>
           </div>
         </form>
@@ -219,48 +331,96 @@
   <section id="admin-dashboard" class="hidden relative z-10 min-h-screen p-4 md:p-8 max-w-7xl mx-auto">
     
     <!-- HEADER DENGAN AKSEN BANNER PANITIA & EMAS -->
-    <div class="relative rounded-2xl overflow-hidden mb-8 border border-amber-500/25 bg-navy-900 shadow-xl">
+    <div class="relative rounded-2xl overflow-hidden mb-6 border border-amber-500/25 bg-navy-900 shadow-xl">
       <img id="headerBannerPanitia" data-src="images/SAK01542.jpg" alt="Header Panitia" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center opacity-20 pointer-events-none" onerror="this.style.display='none'">
       <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-amber-900/30 pointer-events-none"></div>
 
-      <div class="relative z-10 p-5 md:p-7 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
-        <div>
-          <div class="flex items-center gap-2 mb-1.5">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400">Live Attendance System</span>
+      <div class="relative z-10 p-5 md:p-7 flex flex-col gap-5">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="headerModuleTag" class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400">Live Attendance System</span>
+            </div>
+            <h2 id="headerModuleTitle" class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Dashboard Kehadiran</h2>
+            <p id="headerModuleSubtitle" class="text-slate-300 text-xs font-medium mt-0.5">Perayaan Natal GPdI Impact 2026</p>
           </div>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Dashboard Kehadiran</h2>
-          <p class="text-slate-300 text-xs font-medium mt-0.5">Perayaan Natal GPdI Impact 2026</p>
+
+          <!-- NAVIGASI UTAMA MODUL + TOMBOL LOCK -->
+          <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-between lg:justify-end">
+            <div id="mainModuleNav" class="flex gap-1.5 p-1 bg-navy-950/90 rounded-xl border border-slate-800">
+              <button type="button" onclick="switchMainModule('absensi')" id="mainNavAbsensi"
+                class="gold-gradient-btn px-4 py-2.5 rounded-lg font-extrabold text-xs tracking-wide shadow inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Absensi Natal</span>
+              </button>
+              <button type="button" onclick="switchMainModule('lomba')" id="mainNavLomba"
+                class="hover:bg-slate-800/60 text-slate-300 px-4 py-2.5 rounded-lg font-bold text-xs tracking-wide inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                </svg>
+                <span>Lomba Foto Nusantara</span>
+              </button>
+            </div>
+
+            <button type="button" onclick="keluarAdmin()" title="Kunci Kembali Portal"
+              class="px-4 py-2.5 rounded-xl bg-navy-950/90 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-amber-400 text-xs font-bold uppercase tracking-wider">
+              Lock
+            </button>
+          </div>
         </div>
-        
-        <!-- TABS SESI, TOMBOL CEK/PRINT TIKET & LOCK -->
-        <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-between lg:justify-end">
+
+        <!-- TOOLBAR KHUSUS MODUL ABSENSI NATAL -->
+        <div id="absensiHeaderToolbar" class="pt-4 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-3">
           <div class="flex gap-1.5 p-1 bg-navy-950/90 rounded-xl border border-slate-800">
-            <button type="button" onclick="switchAdminTab('Pagi')" id="tabAdminPagi" class="gold-gradient-btn px-4 sm:px-5 py-2.5 rounded-lg font-extrabold text-xs tracking-wide shadow">
+            <button type="button" onclick="switchAdminTab('Pagi')" id="tabAdminPagi" class="gold-gradient-btn px-4 sm:px-5 py-2 rounded-lg font-extrabold text-xs tracking-wide shadow">
               Sesi I (09.30)
             </button>
-            <button type="button" onclick="switchAdminTab('Sore')" id="tabAdminSore" class="hover:bg-slate-800/60 text-slate-400 px-4 sm:px-5 py-2.5 rounded-lg font-bold text-xs tracking-wide">
+            <button type="button" onclick="switchAdminTab('Sore')" id="tabAdminSore" class="hover:bg-slate-800/60 text-slate-400 px-4 sm:px-5 py-2 rounded-lg font-bold text-xs tracking-wide">
               Sesi II (16.00)
             </button>
           </div>
 
-          <div class="flex items-center gap-2">
-            <!-- TOMBOL BARU: CEK & CETAK ULANG E-TIKET NATAL -->
-            <button type="button" onclick="bukaModalCariTiket()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 hover:text-amber-200 text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2 shadow">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
-              </svg>
-              <span>Cek / Print Tiket</span>
-            </button>
+          <button type="button" onclick="bukaModalCariTiket()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 hover:text-amber-200 text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2 shadow">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+            </svg>
+            <span>Cek / Print Tiket</span>
+          </button>
+        </div>
 
-            <button type="button" onclick="keluarAdmin()" title="Kunci Kembali Portal" class="px-4 py-2.5 rounded-xl bg-navy-950/90 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-amber-400 text-xs font-bold uppercase tracking-wider">
-              Lock
+        <!-- TOOLBAR KHUSUS MODUL LOMBA FOTO NUSANTARA -->
+        <div id="lombaHeaderToolbar" class="hidden pt-4 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Sesi Aktif:</span>
+            <span id="lombaRoleBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+              Super Admin
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="bukaModalGantiPeran()"
+              class="px-3.5 py-2 rounded-xl bg-navy-950/90 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-amber-300 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+              <span>Ganti Peran / PIN</span>
+            </button>
+            <button type="button" id="btnRefreshLomba" onclick="loadLombaData()"
+              class="gold-gradient-btn px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow">
+              Refresh Lomba
             </button>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- PANEL A: ABSENSI NATAL (EXISTING, TIDAK DIUBAH FUNGSINYA) -->
+    <!-- ========================================================= -->
+    <div id="panelAbsensiNatal">
     <!-- MAIN DASHBOARD GRID -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
       
@@ -326,6 +486,359 @@
 
       </div>
     </div>
+    </div><!-- END PANEL A: ABSENSI NATAL -->
+
+    <!-- ========================================================= -->
+    <!-- PANEL B: PENILAIAN LOMBA FOTO BAJU NUSANTARA (NATAL)      -->
+    <!-- ========================================================= -->
+    <div id="panelLombaFoto" class="hidden space-y-6">
+
+      <!-- KPI SUMMARY STRIP -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-navy-900/90 border border-slate-800/90 border-l-4 border-l-amber-400 p-4 sm:p-5 rounded-xl">
+          <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">Total Foto Peserta</p>
+          <p id="lombaStatTotal" class="text-2xl sm:text-3xl font-extrabold text-white">0</p>
+          <p id="lombaStatSplit" class="text-[11px] text-slate-400 mt-1">0 Perorangan • 0 Kelompok</p>
+        </div>
+        <div class="bg-navy-900/90 border border-slate-800/90 border-l-4 border-l-emerald-500 p-4 sm:p-5 rounded-xl">
+          <p class="text-emerald-400 text-[10px] font-bold uppercase tracking-widest mb-1">Selesai 3 Juri</p>
+          <p id="lombaStatComplete" class="text-2xl sm:text-3xl font-extrabold text-white">0</p>
+          <p id="lombaStatPending" class="text-[11px] text-slate-400 mt-1">0 menunggu juri</p>
+        </div>
+        <div class="bg-navy-900/90 border border-slate-800/90 border-l-4 border-l-blue-400 p-4 sm:p-5 rounded-xl">
+          <p id="lombaStatRoleLabel" class="text-blue-400 text-[10px] font-bold uppercase tracking-widest mb-1">Progres Penilaian</p>
+          <p id="lombaStatRoleVal" class="text-2xl sm:text-3xl font-extrabold text-white">0 / 0</p>
+          <p id="lombaStatRoleSub" class="text-[11px] text-slate-400 mt-1">Status peran aktif</p>
+        </div>
+        <div class="bg-navy-900/90 border border-slate-800/90 border-l-4 border-l-yellow-400 p-4 sm:p-5 rounded-xl">
+          <p class="text-amber-300 text-[10px] font-bold uppercase tracking-widest mb-1">Pemimpin Sementara</p>
+          <p id="lombaStatTopPerorangan" class="text-xs font-bold text-white truncate">Perorangan: -</p>
+          <p id="lombaStatTopKelompok" class="text-xs font-bold text-amber-300 truncate mt-1.5">Kelompok: -</p>
+        </div>
+      </div>
+
+      <!-- SUB-TAB NAVIGASI LOMBA FOTO -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-navy-900/90 border border-slate-800 rounded-2xl p-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" id="subTabBtnUpload" onclick="switchLombaSubTab('upload')"
+            class="gold-gradient-btn px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow">
+            Upload &amp; Galeri
+          </button>
+          <button type="button" id="subTabBtnNilai" onclick="switchLombaSubTab('nilai')"
+            class="text-slate-300 hover:bg-slate-800/70 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+            Penilaian Juri
+          </button>
+          <button type="button" id="subTabBtnKlasemen" onclick="switchLombaSubTab('klasemen')"
+            class="text-slate-300 hover:bg-slate-800/70 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+            Klasemen &amp; Ranking
+          </button>
+        </div>
+        <div id="lombaAlertBanner" class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-300"></div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- SUB-TAB 1: UPLOAD FOTO & GALERI (CAMERAMAN / ADMIN)     -->
+      <!-- ======================================================= -->
+      <div id="lombaSectionUpload" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- FORM UPLOAD FOTO (KIRI) -->
+        <div id="cardUploadFormWrapper" class="lg:col-span-5">
+          <div class="bg-navy-900/95 border border-amber-500/25 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Panel Cameraman</span>
+              <h3 class="text-lg font-extrabold text-white mt-0.5">Upload Foto Peserta Nusantara</h3>
+              <p class="text-xs text-slate-400 mt-1">Foto dikompresi otomatis di browser agar hemat kuota storage &amp; cepat dimuat oleh juri.</p>
+            </div>
+
+            <form id="formUploadLomba" onsubmit="submitUploadFotoLomba(event)" class="space-y-4">
+              <!-- VALIDASI / LOOKUP TIKET NATAL -->
+              <div class="bg-navy-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="inputCariTiketLomba" class="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                    1. Cari &amp; Validasi Tiket Natal
+                  </label>
+                  <select id="selectSesiCariTiket" onchange="cariTiketLomba()"
+                    class="bg-navy-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-200 focus:outline-none focus:border-amber-500">
+                    <option value="">Semua Sesi</option>
+                    <option value="Pagi">Sesi I (09.30)</option>
+                    <option value="Sore">Sesi II (16.00)</option>
+                  </select>
+                </div>
+                <div class="flex gap-2">
+                  <input type="text" id="inputCariTiketLomba" oninput="debouncedCariTiketLomba()"
+                    class="flex-1 bg-navy-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none"
+                    placeholder="Ketik No Urut (misal 059), Nama, atau Kode Booking...">
+                  <button type="button" onclick="cariTiketLomba()" id="btnCekTiketLomba"
+                    class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider shrink-0">
+                    Cek
+                  </button>
+                </div>
+                <div id="hasilLookupTiketLomba" class="hidden max-h-44 overflow-y-auto space-y-1.5 pt-1"></div>
+              </div>
+
+              <!-- NOMOR TIKET TERPILIH / MANUAL -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="inputNoTiketLomba" class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                    Nomor Tiket Pendaftaran Natal *
+                  </label>
+                  <span id="badgeStatusTiketLomba" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    Tervalidasi
+                  </span>
+                </div>
+                <input type="text" id="inputNoTiketLomba" required oninput="onManualTiketInput()"
+                  class="w-full bg-navy-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white placeholder-slate-500 focus:outline-none"
+                  placeholder="Contoh: #059 (Sesi I)">
+                <p id="infoKuotaPoseTiket" class="hidden mt-1.5 text-[11px] font-bold px-3 py-1.5 rounded-lg border"></p>
+                <input type="hidden" id="inputPendaftarIdLomba" value="">
+                <input type="hidden" id="inputSesiNatalLomba" value="">
+              </div>
+
+              <!-- KATEGORI LOMBA -->
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  Kategori Lomba *
+                </label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="kategoriLomba" value="Perorangan" checked class="peer sr-only">
+                    <div class="p-3 rounded-xl border border-slate-700 bg-navy-950 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 text-center transition">
+                      <p class="text-xs font-extrabold text-white">Perorangan</p>
+                      <p class="text-[10px] text-slate-400 mt-0.5">Kostum &amp; Gaya</p>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="kategoriLomba" value="Kelompok" class="peer sr-only">
+                    <div class="p-3 rounded-xl border border-slate-700 bg-navy-950 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 text-center transition">
+                      <p class="text-xs font-extrabold text-white">Kelompok</p>
+                      <p class="text-[10px] text-slate-400 mt-0.5">Kostum, Gaya &amp; Kekompakan</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- NAMA PESERTA / KELOMPOK -->
+              <div>
+                <label for="inputNamaPesertaLomba" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  Nama Peserta / Nama Kelompok *
+                </label>
+                <input type="text" id="inputNamaPesertaLomba" required maxlength="100"
+                  class="w-full bg-navy-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none"
+                  placeholder="Contoh: Keluarga Bpk. Daniel / Maria S.">
+              </div>
+
+              <!-- KETERANGAN SINGKAT / ASAL DAERAH BAJU -->
+              <div>
+                <label for="inputKeteranganLomba" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  Keterangan Singkat / Asal Daerah Baju Nusantara
+                </label>
+                <input type="text" id="inputKeteranganLomba" maxlength="160"
+                  class="w-full bg-navy-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none"
+                  placeholder="Misal: Baju Adat Toraja / Kebaya Sunda &amp; Beskap">
+              </div>
+
+              <!-- FILE INPUT + PREVIEW KOMPRESI -->
+              <div>
+                <label for="inputFileFotoLomba" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  Foto Peserta (Kompresi Otomatis) *
+                </label>
+                <label for="inputFileFotoLomba"
+                  class="flex flex-col items-center justify-center w-full border-2 border-dashed border-slate-700 hover:border-amber-400/70 rounded-2xl p-4 bg-navy-950/80 cursor-pointer transition text-center">
+                  <div id="previewFotoPlaceholder" class="py-3">
+                    <svg class="w-8 h-8 mx-auto text-amber-400/80 mb-2" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                    </svg>
+                    <p class="text-xs font-bold text-white">Pilih Foto atau Ambil dari Kamera</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">JPG / PNG / WebP • Otomatis dikompresi &lt; 400 KB</p>
+                  </div>
+                  <img id="previewFotoUpload" src="" alt="Preview Foto" class="hidden max-h-56 w-auto rounded-xl object-contain border border-slate-800">
+                  <p id="infoKompresiFoto" class="hidden text-[11px] font-semibold text-emerald-400 mt-2.5"></p>
+                  <input type="file" id="inputFileFotoLomba" accept="image/*" class="hidden" onchange="handlePilihFotoLomba(event)">
+                </label>
+              </div>
+
+              <div id="uploadLombaFeedback" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold"></div>
+
+              <button type="submit" id="btnSubmitUploadLomba"
+                class="gold-gradient-btn w-full py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-widest shadow-lg shadow-amber-500/20">
+                Upload Foto Peserta
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- GALERI FOTO TERUPLOAD (KANAN) -->
+        <div id="cardGaleriUploadWrapper" class="lg:col-span-7 space-y-4">
+          <div class="bg-navy-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold text-white">Galeri Foto Terupload</h3>
+                <p class="text-xs text-slate-400">Pantau status penilaian dari Juri 1, Juri 2, dan Juri 3 secara real-time.</p>
+              </div>
+              <div class="flex gap-1.5 bg-navy-950 p-1 rounded-xl border border-slate-800">
+                <button type="button" onclick="setFilterGaleriUpload('Semua')" id="filterUploadSemua"
+                  class="gold-gradient-btn px-3 py-1.5 rounded-lg text-[11px] font-extrabold">Semua</button>
+                <button type="button" onclick="setFilterGaleriUpload('Perorangan')" id="filterUploadPerorangan"
+                  class="text-slate-400 hover:text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">Perorangan</button>
+                <button type="button" onclick="setFilterGaleriUpload('Kelompok')" id="filterUploadKelompok"
+                  class="text-slate-400 hover:text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">Kelompok</button>
+              </div>
+            </div>
+
+            <input type="text" id="searchGaleriUpload" oninput="renderGaleriUpload()"
+              class="w-full bg-navy-950 border border-slate-800 focus:border-amber-500 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none"
+              placeholder="Cari berdasarkan No. Tiket, Nama Peserta, atau Asal Baju...">
+
+            <div id="gridGaleriUpload" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- SUB-TAB 2: PENILAIAN JURI (JURI 1, JURI 2, JURI 3)      -->
+      <!-- ======================================================= -->
+      <div id="lombaSectionNilai" class="hidden space-y-5">
+
+        <!-- BAR IDENTITAS JURI & FILTER -->
+        <div class="bg-navy-900/95 border border-amber-500/25 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Sesi Penilaian Independen</span>
+                <span id="judgeActivePill" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40">Juri 1</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Klik foto untuk memperbesar (zoom) agar detail baju nusantara terlihat jelas. Nilai tiap juri tersimpan terpisah.</p>
+            </div>
+
+            <!-- KHUSUS SUPER ADMIN: PILIH SLOT JURI UNTUK INSPEKSI / EDIT -->
+            <div id="superAdminJudgeSelector" class="hidden flex items-center gap-1.5 bg-navy-950 p-1 rounded-xl border border-slate-800">
+              <span class="text-[10px] font-bold uppercase text-slate-400 px-2">Lihat / Nilai Sebagai:</span>
+              <button type="button" onclick="setActiveJudgeSlot(1)" id="btnSlotJuri1" class="gold-gradient-btn px-3 py-1.5 rounded-lg text-[11px] font-extrabold">Juri 1</button>
+              <button type="button" onclick="setActiveJudgeSlot(2)" id="btnSlotJuri2" class="text-slate-400 hover:text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">Juri 2</button>
+              <button type="button" onclick="setActiveJudgeSlot(3)" id="btnSlotJuri3" class="text-slate-400 hover:text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">Juri 3</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col lg:flex-row gap-3">
+            <!-- FILTER KATEGORI -->
+            <div class="flex gap-1.5 bg-navy-950 p-1 rounded-xl border border-slate-800 w-fit">
+              <button type="button" onclick="setFilterJuriKategori('Semua')" id="filterJuriKatSemua"
+                class="gold-gradient-btn px-3.5 py-1.5 rounded-lg text-[11px] font-extrabold">Semua</button>
+              <button type="button" onclick="setFilterJuriKategori('Perorangan')" id="filterJuriKatPerorangan"
+                class="text-slate-400 hover:text-white px-3.5 py-1.5 rounded-lg text-[11px] font-bold">Perorangan</button>
+              <button type="button" onclick="setFilterJuriKategori('Kelompok')" id="filterJuriKatKelompok"
+                class="text-slate-400 hover:text-white px-3.5 py-1.5 rounded-lg text-[11px] font-bold">Kelompok</button>
+            </div>
+
+            <!-- FILTER STATUS PENILAIAN -->
+            <div class="flex gap-1.5 bg-navy-950 p-1 rounded-xl border border-slate-800 w-fit">
+              <button type="button" onclick="setFilterJuriStatus('Semua')" id="filterJuriStsSemua"
+                class="gold-gradient-btn px-3.5 py-1.5 rounded-lg text-[11px] font-extrabold">Semua Status</button>
+              <button type="button" onclick="setFilterJuriStatus('Belum')" id="filterJuriStsBelum"
+                class="text-slate-400 hover:text-white px-3.5 py-1.5 rounded-lg text-[11px] font-bold">Belum Dinilai</button>
+              <button type="button" onclick="setFilterJuriStatus('Sudah')" id="filterJuriStsSudah"
+                class="text-slate-400 hover:text-white px-3.5 py-1.5 rounded-lg text-[11px] font-bold">Sudah Dinilai</button>
+            </div>
+
+            <!-- SEARCH -->
+            <input type="text" id="searchGaleriJuri" oninput="renderGaleriJuri()"
+              class="flex-1 bg-navy-950 border border-slate-800 focus:border-amber-500 rounded-xl px-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none"
+              placeholder="Cari No. Tiket, Nama, atau Asal Baju...">
+          </div>
+        </div>
+
+        <!-- GRID FOTO PENILAIAN -->
+        <div id="gridGaleriJuri" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- SUB-TAB 3: KLASEMEN & RANKING TERBAIK                   -->
+      <!-- ======================================================= -->
+      <div id="lombaSectionKlasemen" class="hidden space-y-6">
+
+        <!-- KONTROL KLASEMEN -->
+        <div class="bg-navy-900/95 border border-amber-500/25 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Live Leaderboard</span>
+            <h3 class="text-lg font-extrabold text-white">Klasemen &amp; Ranking Terbaik</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Otomatis diurutkan dari nilai tertinggi ke terendah (tie-breaker utama: Nilai Kostum).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex gap-1 bg-navy-950 p-1 rounded-xl border border-slate-800">
+              <button type="button" onclick="setKlasemenSortMode('total')" id="btnSortKlasemenTotal"
+                class="gold-gradient-btn px-3 py-1.5 rounded-lg text-[11px] font-extrabold">Total Poin</button>
+              <button type="button" onclick="setKlasemenSortMode('avg')" id="btnSortKlasemenAvg"
+                class="text-slate-400 hover:text-white px-3 py-1.5 rounded-lg text-[11px] font-bold">Rata-rata Juri</button>
+            </div>
+            <button type="button" id="btnExportCsvLomba" onclick="exportKlasemenCSV()"
+              class="hidden px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- PAPAN KLASEMEN 1: TOP PERORANGAN -->
+        <div class="bg-navy-900/95 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+          <div class="p-4 sm:p-5 bg-navy-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 flex items-center justify-center font-black text-sm">1</span>
+              <div>
+                <h4 class="text-base font-extrabold text-white">Top Perorangan</h4>
+                <p class="text-[11px] text-slate-400">Kriteria: Kostum (Utama) + Gaya • Maks 200 / Juri (600 Total)</p>
+              </div>
+            </div>
+            <span id="countKlasemenPerorangan" class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-lg">0 Peserta</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-navy-950/60 text-amber-400/90 text-[10px] uppercase tracking-widest border-b border-slate-800">
+                  <th class="py-3.5 px-4 font-bold text-center w-24">Rank</th>
+                  <th class="py-3.5 px-4 font-bold">Peserta &amp; Foto</th>
+                  <th class="py-3.5 px-3 font-bold text-center">Juri 1</th>
+                  <th class="py-3.5 px-3 font-bold text-center">Juri 2</th>
+                  <th class="py-3.5 px-3 font-bold text-center">Juri 3</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Total / Rata-rata</th>
+                  <th class="py-3.5 px-3 font-bold text-center super-admin-only-col hidden">Kelola</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyKlasemenPerorangan" class="text-sm text-slate-200 divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PAPAN KLASEMEN 2: TOP KELOMPOK -->
+        <div class="bg-navy-900/95 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+          <div class="p-4 sm:p-5 bg-navy-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 flex items-center justify-center font-black text-sm">2</span>
+              <div>
+                <h4 class="text-base font-extrabold text-white">Top Kelompok</h4>
+                <p class="text-[11px] text-slate-400">Kriteria: Kostum (Utama) + Gaya + Kekompakan • Maks 300 / Juri (900 Total)</p>
+              </div>
+            </div>
+            <span id="countKlasemenKelompok" class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-lg">0 Kelompok</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-navy-950/60 text-amber-400/90 text-[10px] uppercase tracking-widest border-b border-slate-800">
+                  <th class="py-3.5 px-4 font-bold text-center w-24">Rank</th>
+                  <th class="py-3.5 px-4 font-bold">Kelompok &amp; Foto</th>
+                  <th class="py-3.5 px-3 font-bold text-center">Juri 1</th>
+                  <th class="py-3.5 px-3 font-bold text-center">Juri 2</th>
+                  <th class="py-3.5 px-3 font-bold text-center">Juri 3</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Total / Rata-rata</th>
+                  <th class="py-3.5 px-3 font-bold text-center super-admin-only-col hidden">Kelola</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyKlasemenKelompok" class="text-sm text-slate-200 divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- END PANEL B: LOMBA FOTO NUSANTARA -->
   </section>
 
   <!-- ========================================================= -->
@@ -494,6 +1007,324 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- 6. MODAL LIGHTBOX / ZOOM FOTO PESERTA                     -->
+  <!-- ========================================================= -->
+  <div id="modalLightboxFoto" onclick="if(event.target === this) tutupLightboxFoto()" class="fixed inset-0 z-[1300] bg-black/95 backdrop-blur-md hidden flex-col p-3 sm:p-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800 shrink-0">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="lightboxTiket" class="text-xs font-extrabold text-amber-400 bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 rounded-md">#000</span>
+          <span id="lightboxKategori" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-200">Perorangan</span>
+          <h3 id="lightboxNama" class="text-sm sm:text-base font-extrabold text-white truncate">Nama Peserta</h3>
+        </div>
+        <p id="lightboxKeterangan" class="text-xs text-slate-400 mt-0.5 truncate"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1 bg-navy-900 border border-slate-800 p-1 rounded-xl">
+          <button type="button" onclick="setLightboxZoom(1)" id="btnZoom1" class="gold-gradient-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold">Fit</button>
+          <button type="button" onclick="setLightboxZoom(1.75)" id="btnZoom175" class="text-slate-300 hover:text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">1.75x</button>
+          <button type="button" onclick="setLightboxZoom(2.5)" id="btnZoom25" class="text-slate-300 hover:text-white px-2.5 py-1 rounded-lg text-[11px] font-bold">2.5x</button>
+        </div>
+        <button type="button" id="btnLightboxDownload" onclick="downloadDariLightbox(this)"
+          class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-200 text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Download</span>
+        </button>
+        <button type="button" id="btnLightboxNilai" onclick="nilaiDariLightbox()"
+          class="hidden gold-gradient-btn px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider">
+          Nilai Foto Ini
+        </button>
+        <button type="button" onclick="tutupLightboxFoto()"
+          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold uppercase tracking-wider">
+          Tutup
+        </button>
+      </div>
+    </div>
+    <div id="lightboxScrollArea" class="flex-1 overflow-auto flex items-center justify-center p-2 sm:p-4">
+      <img id="lightboxImg" src="" alt="Foto Peserta Baju Nusantara" onclick="cycleLightboxZoom()"
+        class="lightbox-zoom-img max-h-[82vh] max-w-full rounded-xl object-contain cursor-zoom-in shadow-2xl select-none">
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 7. MODAL INPUT PENILAIAN JURI + RINGKASAN KALKULASI       -->
+  <!-- ========================================================= -->
+  <div id="modalNilaiFoto" onclick="if(event.target === this) tutupModalNilaiFoto()" class="fixed inset-0 z-[1200] bg-black/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-navy-900 border border-amber-500/30 rounded-2xl shadow-2xl w-full max-w-xl my-auto overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-800 bg-navy-950/70 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="nilaiModalJudgeBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">Juri 1</span>
+            <span id="nilaiModalKategoriBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Perorangan</span>
+          </div>
+          <h3 id="nilaiModalTitle" class="text-base sm:text-lg font-extrabold text-white truncate mt-1">Penilaian Foto</h3>
+        </div>
+        <button type="button" onclick="tutupModalNilaiFoto()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold uppercase tracking-wider shrink-0">
+          Tutup
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 max-h-[82vh] overflow-y-auto space-y-4">
+        <!-- PREVIEW FOTO SINGKAT + TOMBOL ZOOM -->
+        <div class="flex gap-3.5 items-center bg-navy-950/90 border border-slate-800 rounded-xl p-3">
+          <img id="nilaiModalThumb" src="" alt="Thumbnail Peserta" onclick="bukaLightboxDariModalNilai()"
+            class="w-24 h-24 rounded-xl object-cover border border-slate-700 cursor-zoom-in shrink-0">
+          <div class="min-w-0 flex-1 space-y-1">
+            <p id="nilaiModalTiket" class="text-xs font-extrabold text-amber-400">#000</p>
+            <p id="nilaiModalNama" class="text-sm font-extrabold text-white truncate">-</p>
+            <p id="nilaiModalKet" class="text-xs text-slate-400 line-clamp-2">-</p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" onclick="bukaLightboxDariModalNilai()"
+                class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+                Perbesar Foto (Zoom)
+              </button>
+              <button type="button" onclick="downloadDariModalNilai(this)"
+                class="inline-flex items-center gap-1 text-[11px] font-bold text-sky-300 hover:text-sky-200 underline underline-offset-4">
+                Download Foto
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM INPUT SKOR -->
+        <form id="formNilaiJuri" onsubmit="submitNilaiJuri(event)" class="space-y-4">
+          <input type="hidden" id="nilaiPesertaId" value="">
+
+          <!-- KRITERIA 1: NILAI KOSTUM (UTAMA) -->
+          <div class="bg-navy-950/90 border border-amber-500/30 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold text-white">1. Nilai Kostum</span>
+                <span class="ml-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">Nilai Utama</span>
+              </div>
+              <input type="number" id="inputSkorKostum" min="1" max="100" required value="80" oninput="syncSkorInput('Kostum', this.value)"
+                class="w-20 bg-navy-900 border border-amber-500/50 rounded-lg px-2.5 py-1.5 text-center text-base font-black text-amber-300 focus:outline-none focus:border-amber-400">
+            </div>
+            <input type="range" id="rangeSkorKostum" min="1" max="100" value="80" oninput="syncSkorRange('Kostum', this.value)"
+              class="gold-slider w-full cursor-pointer">
+            <div class="flex justify-between text-[10px] text-slate-500 font-semibold">
+              <span>1 (Kurang)</span><span>50</span><span>75</span><span>100 (Sempurna)</span>
+            </div>
+          </div>
+
+          <!-- KRITERIA 2: NILAI GAYA -->
+          <div class="bg-navy-950/90 border border-slate-800 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-white">2. Nilai Gaya &amp; Ekspresi</span>
+              <input type="number" id="inputSkorGaya" min="1" max="100" required value="80" oninput="syncSkorInput('Gaya', this.value)"
+                class="w-20 bg-navy-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-center text-base font-black text-white focus:outline-none focus:border-amber-400">
+            </div>
+            <input type="range" id="rangeSkorGaya" min="1" max="100" value="80" oninput="syncSkorRange('Gaya', this.value)"
+              class="gold-slider w-full cursor-pointer">
+            <div class="flex justify-between text-[10px] text-slate-500 font-semibold">
+              <span>1</span><span>50</span><span>75</span><span>100</span>
+            </div>
+          </div>
+
+          <!-- KRITERIA 3: NILAI KEKOMPAKAN (KHUSUS KELOMPOK) -->
+          <div id="boxSkorKekompakan" class="hidden bg-navy-950/90 border border-slate-800 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold text-white">3. Nilai Kekompakan</span>
+                <span class="ml-1.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Khusus Kelompok</span>
+              </div>
+              <input type="number" id="inputSkorKekompakan" min="1" max="100" value="80" oninput="syncSkorInput('Kekompakan', this.value)"
+                class="w-20 bg-navy-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-center text-base font-black text-white focus:outline-none focus:border-amber-400">
+            </div>
+            <input type="range" id="rangeSkorKekompakan" min="1" max="100" value="80" oninput="syncSkorRange('Kekompakan', this.value)"
+              class="gold-slider w-full cursor-pointer">
+            <div class="flex justify-between text-[10px] text-slate-500 font-semibold">
+              <span>1</span><span>50</span><span>75</span><span>100</span>
+            </div>
+          </div>
+
+          <!-- CATATAN OPSIONAL -->
+          <div>
+            <label for="inputCatatanJuri" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+              Catatan Singkat Juri (Opsional)
+            </label>
+            <input type="text" id="inputCatatanJuri" maxlength="200"
+              class="w-full bg-navy-950 border border-slate-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none"
+              placeholder="Misal: Detail tenun sangat autentik &amp; pose kompak...">
+          </div>
+
+          <!-- PREVIEW KALKULASI REAL-TIME -->
+          <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Estimasi Total Nilai Anda</p>
+              <p id="nilaiPreviewRata" class="text-xs text-slate-300 mt-0.5">Rata-rata kriteria: 80.0 / 100</p>
+            </div>
+            <p id="nilaiPreviewTotal" class="text-2xl font-black text-amber-300">160 <span class="text-xs font-bold text-slate-400">/ 200</span></p>
+          </div>
+
+          <p id="nilaiErrorMsg" class="hidden text-xs font-semibold text-red-400 text-center"></p>
+
+          <button type="submit" id="btnSimpanNilaiJuri"
+            class="gold-gradient-btn w-full py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-widest shadow-lg shadow-amber-500/20">
+            Simpan Nilai Juri
+          </button>
+        </form>
+
+        <!-- RINGKASAN KALKULASI INSTAN SETELAH SIMPAN -->
+        <div id="nilaiSuccessSummary" class="hidden bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-emerald-500 text-navy-950 flex items-center justify-center font-black text-xs">✓</span>
+            <div>
+              <p class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">Nilai Berhasil Disimpan!</p>
+              <p id="summarySavedSubtitle" class="text-[11px] text-slate-300">Rekap otomatis diperbarui ke database Supabase.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-navy-950/90 border border-slate-800 rounded-xl p-3">
+              <p id="summaryMyJudgeLabel" class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Total Poin Juri Anda</p>
+              <p id="summaryMyJudgeTotal" class="text-2xl font-black text-white mt-0.5">0</p>
+              <p id="summaryMyJudgeDetail" class="text-[11px] text-slate-400 mt-1">-</p>
+            </div>
+            <div class="bg-navy-950/90 border border-emerald-500/30 rounded-xl p-3">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Akumulasi Sementara Seluruh Juri</p>
+              <p id="summaryAllJudgesTotal" class="text-2xl font-black text-emerald-300 mt-0.5">0</p>
+              <p id="summaryAllJudgesDetail" class="text-[11px] text-slate-300 mt-1">-</p>
+            </div>
+          </div>
+
+          <div id="summaryJudgeBreakdownChips" class="grid grid-cols-3 gap-2"></div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="tutupModalNilaiFoto()"
+              class="w-1/2 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold uppercase tracking-wider">
+              Tutup
+            </button>
+            <button type="button" id="btnNextUnscoredFoto" onclick="lanjutFotoBerikutnya()"
+              class="w-1/2 gold-gradient-btn py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider">
+              Foto Berikutnya →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 8. MODAL EDIT DATA PESERTA FOTO (CAMERAMAN / SUPER ADMIN) -->
+  <!-- ========================================================= -->
+  <div id="modalEditFoto" onclick="if(event.target === this) tutupModalEditFoto()" class="fixed inset-0 z-[1220] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-navy-900 border border-amber-500/30 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="p-5 border-b border-slate-800 bg-navy-950/60 flex justify-between items-center">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Edit Data Peserta</span>
+          <h3 class="text-lg font-extrabold text-white mt-0.5">Ubah Informasi Foto</h3>
+        </div>
+        <button type="button" onclick="tutupModalEditFoto()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold uppercase">Tutup</button>
+      </div>
+      <form onsubmit="submitEditFotoLomba(event)" class="p-5 space-y-4">
+        <input type="hidden" id="editFotoId" value="">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Nomor Tiket Natal *</label>
+          <input type="text" id="editFotoTiket" required class="w-full bg-navy-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Kategori *</label>
+          <select id="editFotoKategori" class="w-full bg-navy-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+            <option value="Perorangan">Perorangan</option>
+            <option value="Kelompok">Kelompok</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Nama Peserta / Kelompok *</label>
+          <input type="text" id="editFotoNama" required class="w-full bg-navy-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Keterangan / Asal Daerah Baju</label>
+          <input type="text" id="editFotoKet" class="w-full bg-navy-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+        </div>
+        <p id="editFotoErrorMsg" class="hidden text-xs text-red-400 font-semibold"></p>
+        <div class="flex gap-3 pt-1">
+          <button type="button" onclick="tutupModalEditFoto()" class="w-1/3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 rounded-xl text-xs uppercase">Batal</button>
+          <button type="submit" id="btnSimpanEditFoto" class="w-2/3 gold-gradient-btn font-extrabold py-3 rounded-xl text-xs uppercase tracking-wider">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 9. MODAL GANTI PERAN / PIN LOMBA FOTO                     -->
+  <!-- ========================================================= -->
+  <div id="modalGantiPeran" onclick="if(event.target === this) tutupModalGantiPeran()" class="fixed inset-0 z-[1250] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-navy-900 border border-amber-500/30 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="p-5 border-b border-slate-800 bg-navy-950/60 flex justify-between items-center">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Otorisasi Peran</span>
+          <h3 class="text-lg font-extrabold text-white mt-0.5">Ganti Peran / Identitas</h3>
+        </div>
+        <button type="button" onclick="tutupModalGantiPeran()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold uppercase">Tutup</button>
+      </div>
+      <form onsubmit="submitGantiPeran(event)" class="p-5 space-y-4">
+        <div>
+          <label for="selectGantiPeran" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">Pilih Peran Baru</label>
+          <select id="selectGantiPeran" class="w-full bg-navy-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none">
+            <option value="cameraman">Cameraman (Upload Foto)</option>
+            <option value="juri_1">Juri 1</option>
+            <option value="juri_2">Juri 2</option>
+            <option value="juri_3">Juri 3</option>
+            <option value="super_admin">Super Admin</option>
+          </select>
+        </div>
+        <div>
+          <label for="inputPinGantiPeran" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">Password / PIN Akses Peran</label>
+          <div class="relative flex items-center">
+            <input type="password" id="inputPinGantiPeran" required autocomplete="off"
+              class="w-full bg-navy-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3.5 pr-10 py-2.5 text-sm text-white tracking-wide focus:outline-none"
+              placeholder="Masukkan password / PIN...">
+            <button type="button" onclick="toggleInputPasswordVisibility('inputPinGantiPeran', this)" aria-label="Tampilkan atau Sembunyikan Password"
+              class="absolute right-2 p-1.5 text-slate-400 hover:text-amber-400 focus:outline-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p id="gantiPeranErrorMsg" class="hidden text-xs text-red-400 font-semibold text-center"></p>
+        <div class="flex gap-3">
+          <button type="button" onclick="tutupModalGantiPeran()" class="w-1/3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 rounded-xl text-xs uppercase">Batal</button>
+          <button type="submit" id="btnSubmitGantiPeran" class="w-2/3 gold-gradient-btn font-extrabold py-3 rounded-xl text-xs uppercase tracking-wider">Aktifkan Peran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 10. MODAL SUPER ADMIN KELOLA & RESET NILAI                -->
+  <!-- ========================================================= -->
+  <div id="modalKelolaNilaiAdmin" onclick="if(event.target === this) tutupModalKelolaNilaiAdmin()" class="fixed inset-0 z-[1240] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-navy-900 border border-amber-500/30 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="p-5 border-b border-slate-800 bg-navy-950/60 flex justify-between items-center">
+        <div class="min-w-0 pr-2">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Kontrol Super Admin</span>
+          <h3 id="kelolaNilaiAdminTitle" class="text-base font-extrabold text-white truncate mt-0.5">Kelola Nilai Peserta</h3>
+        </div>
+        <button type="button" onclick="tutupModalKelolaNilaiAdmin()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold uppercase shrink-0">Tutup</button>
+      </div>
+      <div id="kelolaNilaiAdminBody" class="p-5 space-y-3 max-h-[65vh] overflow-y-auto"></div>
+      <div class="p-4 border-t border-slate-800 bg-navy-950/60 flex justify-between items-center gap-3">
+        <button type="button" id="btnResetSemuaNilaiPeserta" onclick="resetNilaiDariAdmin('all')"
+          class="px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 text-xs font-extrabold uppercase tracking-wider">
+          Reset Semua Nilai
+        </button>
+        <button type="button" onclick="tutupModalKelolaNilaiAdmin()"
+          class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold uppercase tracking-wider">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script src="assets/js/admin.js" defer></script>
+  <script src="assets/js/lomba-foto.js" defer></script>
 </body>
 </html>
